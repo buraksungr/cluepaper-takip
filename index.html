@@ -89,23 +89,25 @@ main{padding:0 16px 118px}
 .tri .v small{font-size:9.5px;font-weight:400;color:var(--mute);margin-left:3px}
 
 /* channel rows */
-.chan{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;min-height:44px}
+.chan{display:flex;align-items:center;gap:9px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;min-height:44px}
 .chan:last-child{border-bottom:0;padding-bottom:2px}
 .chan:first-child{padding-top:2px}
 .ava{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:13px;font-weight:600;flex:0 0 auto}
 .ava.yt{background:var(--pink-soft);color:var(--red)}
 .ava.ig{background:var(--blue-soft);color:var(--blue)}
 .chan .meta{flex:1;min-width:64px}
-.chan .nm{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chan .nm{font-size:12px;font-weight:500;letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chan .tag{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:var(--mute);margin-top:1px}
 .tagdot{width:5px;height:5px;border-radius:50%;display:inline-block}
 .tagdot.yt{background:var(--red)}
 .tagdot.ig{background:var(--blue)}
-.chan .spark{flex:0 0 54px}
-.chan .spark svg{width:54px;height:22px}
-.chan .num{text-align:right;flex:0 0 auto;max-width:104px}
+.chan .spark{flex:0 0 40px}
+.chan .spark svg{width:40px;height:20px}
+.chan .spark{padding:0}
+.chan .num{text-align:right;flex:0 0 auto;max-width:120px;min-width:74px}
+.chan .meta{flex:1 1 auto;min-width:0}
 .chan .num .f{font-size:13.5px;font-weight:600;letter-spacing:-.2px}
-.chan .num .d{display:inline-flex;align-items:center;gap:2px;font-size:10px;font-weight:500;margin-top:1px;justify-content:flex-end}
+.chan .num .d{display:flex;align-items:center;gap:2px;font-size:10px;font-weight:500;margin-top:1px;justify-content:flex-end;line-height:1.45}
 .chan .num .d svg{width:10px;height:10px}
 .pend{font-size:10px;font-weight:500;color:var(--mute);line-height:1.3}
 .pend small{display:block;font-size:8.5px;font-weight:400;margin-top:1px}
@@ -177,6 +179,12 @@ main{padding:0 16px 118px}
 .vhead{display:flex;align-items:center;justify-content:space-between;padding:0 18px;margin-bottom:2px}
 .vhead h3{margin:0;font-size:12px;font-weight:500}
 .vhead svg{width:15px;height:15px;color:var(--mute)}
+.ps .pv{color:#1E1E2D;font-weight:600}
+.ps .pv svg{color:#E50000}
+.jsline{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #F1F2F7}
+.jsline:first-child{border-top:0}
+.jsline .t{font-size:11.5px;color:#5A5C72;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jsline .v{font-size:12.5px;font-weight:600;color:#1E1E2D;white-space:nowrap}
 .vtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x pan-y}
 .vtrack::-webkit-scrollbar{display:none}
 .vslide{flex:0 0 100%;scroll-snap-align:center;padding:4px 18px 0;min-width:100%;box-sizing:border-box}
@@ -378,6 +386,27 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:14px 0}
   <main>
     <!-- ================= GENEL BAKIŞ ================= -->
     <section class="screen active" id="scr-overview">
+      <div class="card vcard mt">
+        <div class="vhead"><h3>Toplam izlenme</h3><svg><use href="#i-eye"/></svg></div>
+        <div class="vtrack" id="viewTrack">
+          <div class="vslide"><div class="vname">Tüm hesaplar</div><div class="vbig" id="vBig0"></div><div class="vsub" id="vSub0"><span class="neu">Veriler alınıyor</span></div></div>
+          <div class="vslide"><div class="vname">Kanal 1</div><div class="vbig" id="vBig1"></div><div class="vsub" id="vSub1"></div></div>
+          <div class="vslide"><div class="vname">Kanal 2</div><div class="vbig" id="vBig2"></div><div class="vsub" id="vSub2"></div></div>
+          <div class="vslide"><div class="vname">Instagram 1</div><div class="vbig" id="vBig3"></div><div class="vsub" id="vSub3"></div></div>
+          <div class="vslide"><div class="vname">Instagram 2</div><div class="vbig" id="vBig4"></div><div class="vsub" id="vSub4"></div></div>
+        </div>
+        <div class="vdots" id="viewDots"><button class="vdot on" data-vs="0" aria-label="1. sayfa"></button><button class="vdot" data-vs="1" aria-label="2. sayfa"></button><button class="vdot" data-vs="2" aria-label="3. sayfa"></button><button class="vdot" data-vs="3" aria-label="4. sayfa"></button><button class="vdot" data-vs="4" aria-label="5. sayfa"></button></div>
+      </div>
+
+      <div class="card mt" style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+        <div>
+          <div class="ctitle" style="margin-bottom:6px"><h3 style="font-size:12px">Toplam içerik</h3><svg style="width:15px;height:15px;color:var(--mute)"><use href="#i-grid"/></svg></div>
+          <div style="font-size:24px;font-weight:600;letter-spacing:-.7px" id="miniPosts">—</div>
+          <div class="mini" id="miniPostsSub" style="margin-top:2px">Video + gönderi sayısı</div>
+        </div>
+        <svg style="width:34px;height:34px;color:#E3E5EE"><use href="#i-grid"/></svg>
+      </div>
+
       <div class="card hero" style="margin-top:6px">
         <div class="rower">
           <div>
@@ -401,27 +430,6 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:14px 0}
         <div class="chan" data-k="yt1"><div class="ava yt">K2</div><div class="meta"><div class="nm">Kanal 2</div><span class="tag"><i class="tagdot yt"></i>YouTube</span></div><div class="spark"><svg width="54" height="22"><line x1="2" y1="11" x2="52" y2="11" stroke="#E7E9F2" stroke-width="1.6" stroke-dasharray="3 3"/></svg></div><div class="num"><div class="pend">Veri bekleniyor<small>Ayarlar'dan kanal bilgisi girin</small></div></div><svg style="width:15px;height:15px;color:#C9CBD9;flex:0 0 auto"><use href="#i-chev"/></svg></div>
         <div class="chan" data-k="ig0"><div class="ava ig">I1</div><div class="meta"><div class="nm">Instagram 1</div><span class="tag"><i class="tagdot ig"></i>Instagram</span></div><div class="spark"><svg width="54" height="22"><line x1="2" y1="11" x2="52" y2="11" stroke="#E7E9F2" stroke-width="1.6" stroke-dasharray="3 3"/></svg></div><div class="num"><div class="pend">Veri bekleniyor<small>Elle Veri Girişi ile ekleyebilirsin</small></div></div><svg style="width:15px;height:15px;color:#C9CBD9;flex:0 0 auto"><use href="#i-chev"/></svg></div>
         <div class="chan" data-k="ig1" style="border-bottom:0"><div class="ava ig">I2</div><div class="meta"><div class="nm">Instagram 2</div><span class="tag"><i class="tagdot ig"></i>Instagram</span></div><div class="spark"><svg width="54" height="22"><line x1="2" y1="11" x2="52" y2="11" stroke="#E7E9F2" stroke-width="1.6" stroke-dasharray="3 3"/></svg></div><div class="num"><div class="pend">Veri bekleniyor<small>Elle Veri Girişi ile ekleyebilirsin</small></div></div><svg style="width:15px;height:15px;color:#C9CBD9;flex:0 0 auto"><use href="#i-chev"/></svg></div>
-      </div>
-
-      <div class="card vcard mt">
-        <div class="vhead"><h3>Toplam izlenme</h3><svg><use href="#i-eye"/></svg></div>
-        <div class="vtrack" id="viewTrack">
-          <div class="vslide"><div class="vname">Tüm hesaplar</div><div class="vbig" id="vBig0"></div><div class="vsub" id="vSub0"><span class="neu">Veriler alınıyor</span></div></div>
-          <div class="vslide"><div class="vname">Kanal 1</div><div class="vbig" id="vBig1"></div><div class="vsub" id="vSub1"></div></div>
-          <div class="vslide"><div class="vname">Kanal 2</div><div class="vbig" id="vBig2"></div><div class="vsub" id="vSub2"></div></div>
-          <div class="vslide"><div class="vname">Instagram 1</div><div class="vbig" id="vBig3"></div><div class="vsub" id="vSub3"></div></div>
-          <div class="vslide"><div class="vname">Instagram 2</div><div class="vbig" id="vBig4"></div><div class="vsub" id="vSub4"></div></div>
-        </div>
-        <div class="vdots" id="viewDots"><button class="vdot on" data-vs="0" aria-label="1. sayfa"></button><button class="vdot" data-vs="1" aria-label="2. sayfa"></button><button class="vdot" data-vs="2" aria-label="3. sayfa"></button><button class="vdot" data-vs="3" aria-label="4. sayfa"></button><button class="vdot" data-vs="4" aria-label="5. sayfa"></button></div>
-      </div>
-
-      <div class="card mt" style="display:flex;align-items:center;justify-content:space-between;gap:12px">
-        <div>
-          <div class="ctitle" style="margin-bottom:6px"><h3 style="font-size:12px">Toplam içerik</h3><svg style="width:15px;height:15px;color:var(--mute)"><use href="#i-grid"/></svg></div>
-          <div style="font-size:24px;font-weight:600;letter-spacing:-.7px" id="miniPosts">—</div>
-          <div class="mini" id="miniPostsSub" style="margin-top:2px">Video + gönderi sayısı</div>
-        </div>
-        <svg style="width:34px;height:34px;color:#E3E5EE"><use href="#i-grid"/></svg>
       </div>
 
       <div class="card mt">
@@ -449,9 +457,10 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:14px 0}
         </div>
       </div>
       <div class="card mt">
-        <div class="ctitle"><h3>Haftalık görünüm</h3><span class="aside" id="dWeekAside">—</span></div>
+        <div class="ctitle"><h3>İzlenme görünümü</h3><span class="aside" id="dWeekAside">—</span></div>
         <div class="chartwrap" id="dWeekChart"></div>
         <div class="xlab" id="dWeekX"></div>
+        <div class="jslist" id="dWeekList" style="margin-top:10px"></div>
       </div>
       <div class="card mt">
         <div class="ctitle"><h3>Takipçi değişimi</h3>
@@ -981,7 +990,13 @@ function sumViews(acc) { const p = postsOf(acc).filter(x => x.views != null); re
 function totalViewsOf(acc) {
   const c = liveOf(acc).cached;
   if (!c) return null;
-  if (acc.plat === 'yt') return c.totalViews != null ? +c.totalViews : null;
+  if (acc.plat === 'yt') {
+    /* YouTube, kanal istatistiği bazen 0 döner; videoların izlenmesi gerçektir.
+       0 ya da boşsa videoların toplamını kullan (gerçek sıfırsa da 0 kalır). */
+    const tv = c.totalViews != null ? +c.totalViews : 0;
+    const pv = (c.posts || []).reduce((s, p) => s + (p.views != null ? +p.views : 0), 0);
+    return Math.max(tv, pv);
+  }
   if (c.totalViews != null) return +c.totalViews;
   const sv = sumViews(acc);
   if (sv != null) return sv;
@@ -998,7 +1013,14 @@ function prevTotalViews(acc) {
   }
   const hist = getHist(K.histYT)[acc.key] || {};
   const prev = Object.keys(hist).filter(d => d < dkey()).sort().pop();
-  if (prev && hist[prev] && hist[prev].tv != null) return +hist[prev].tv;
+  if (!prev || !hist[prev]) return null;
+  const e = hist[prev];
+  /* Kanal toplamı varsa onu, yoksa dünkü video izlenme toplamını (pv) kullan. */
+  if (e.tv != null && +e.tv > 0) {
+    const today = liveOf(acc).cached, tv = today && today.totalViews != null ? +today.totalViews : 0;
+    if (tv > 0) return +e.tv;
+  }
+  if (e.pv != null && +e.pv > 0) return +e.pv;
   return null;
 }
 function allTotalViews() {
@@ -1048,10 +1070,9 @@ function paintViewsSlider() {
 function viewsToday(acc) {
   const c = liveOf(acc).cached;
   if (demoOn() && c && c.dayViews != null) return c.dayViews;
-  if (acc.plat === 'yt' && c && c.totalViews != null) {
-    const hist = getHist(K.histYT)[acc.key] || {};
-    const prev = Object.keys(hist).filter(d => d < dkey()).sort().pop();
-    if (prev && hist[prev] && hist[prev].tv != null) { const v = c.totalViews - hist[prev].tv; if (v >= 0) return v; }
+  if (acc.plat === 'yt' && c) {
+    const now = totalViewsOf(acc), prev = prevTotalViews(acc);
+    if (now != null && prev != null) { const v = now - prev; if (v >= 0) return v; }
   }
   if (acc.plat === 'ig') {
     const e = (getManual()[acc.key] || []).find(x => x.date === dkey());
@@ -1413,11 +1434,12 @@ async function saveAndFetch() {
         if (prev && prev.name && res.name && prev.name !== res.name && getSettings().histKeep) {
           const hh = getHist(K.histYT); delete hh['yt' + i]; LS.set(K.histYT, hh);
         }
-        saveHist(K.histYT, 'yt' + i, { f: res.subs != null ? res.subs : 0, tv: res.totalViews || 0, c: res.videoCount || 0 }, true);
+        saveHist(K.histYT, 'yt' + i, { f: res.subs != null ? res.subs : 0, tv: res.totalViews || 0, c: res.videoCount || 0, pv: (res.posts || []).reduce((a, p) => a + (p.views || 0), 0) }, true);
         const cache = getCache();
         cache.yt = (cache.yt || []).filter(x => x.key !== 'yt' + i).concat([Object.assign({ key: 'yt' + i }, res)]);
         setCache(cache);
         push({ tag: (i + 1) + '. YouTube kanalı', ok: true, msg: 'Başarılı: ' + (res.name || res.id), detail: (res.subs != null ? fmt(res.subs) + ' abone' : 'abone gizli') + ' · ' + (res.videoCount != null ? fmtFull(res.videoCount) + ' video' : '') + ' · son ' + res.posts.length + ' video alındı' });
+        if (getSettings().demo) { setSettings({ demo: false }); toast('Gerçek veri geldi; örnek veri kapatıldı.'); }
       } catch (e) {
         push({ tag: (i + 1) + '. YouTube kanalı', ok: false, msg: e.message || 'Bilinmeyen hata', detail: ytHints(e.message || '') });
         pushError('YouTube ' + (i + 1) + ': ' + (e.message || 'hata'));
@@ -1468,7 +1490,7 @@ let uid = 0;
 const nid = p => p + (++uid);
 
 function sparkSVG(vals, color) {
-  const w = 54, h = 22, pad = 2;
+  const w = 40, h = 20, pad = 2;
   if (!vals || vals.length < 2) return '<svg width="' + w + '" height="' + h + '"><line x1="2" y1="11" x2="52" y2="11" stroke="#E7E9F2" stroke-width="1.6" stroke-dasharray="3 3"/></svg>';
   const min = Math.min.apply(null, vals), max = Math.max.apply(null, vals), span = (max - min) || 1;
   const pts = vals.map((v, i) => [pad + i * (w - pad * 2) / (vals.length - 1), h - pad - (v - min) / span * (h - pad * 2)]);
@@ -1560,15 +1582,22 @@ function deltaChip(v, label) {
   const txt = v === 0 ? 'değişim yok' : (v > 0 ? '+' : '') + fmtFull(v) + (label ? ' ' + label : '');
   return '<span class="delta ' + cls + '">' + (v > 0 ? '<svg><use href="#i-up"/></svg>' : v < 0 ? '<svg><use href="#i-down"/></svg>' : '') + txt + '</span>';
 }
+/* Video başlıklarındaki emojiler bazı telefonlarda kutu görünür; başlıkta gösterme. */
+function cleanTitle(t) {
+  if (!t) return '';
+  let s = String(t).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{20E3}]/gu, ' ');
+  s = s.replace(/\s{2,}/g, ' ').replace(/^[\s|\-:\u2013]+/, '').replace(/[\s|\-:\u2013]+$/, '');
+  return s.trim() || 'Video';
+}
 function postRow(p, acc) {
   const badge = p.type || 'İçerik';
   const thumb = p.thumb
     ? '<div class="thumb pimg"><img src="' + esc(p.thumb) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'"><span class="ptype">' + esc(badge) + '</span></div>'
     : '<div class="thumb pimg" style="background:' + (acc.plat === 'yt' ? '#FFE3E3' : '#EDEFFE') + '"><span class="thfall" style="color:' + (acc.plat === 'yt' ? '#E50000' : '#5B6CF2') + '"><svg><use href="#i-' + (acc.plat === 'yt' ? 'play' : 'cam') + '"/></svg></span><span class="ptype">' + esc(badge) + '</span></div>';
   return '<div class="post">' + thumb +
-    '<div class="pm"><div class="pt">' + esc(p.title || '(başlıksız)') + '</div>' +
+    '<div class="pm"><div class="pt">' + esc(cleanTitle(p.title)) + '</div>' +
     '<div class="ps">' +
-    (p.views != null ? '<span><svg><use href="#i-eye"/></svg>' + fmt(p.views) + '</span>' : '') +
+    (p.views != null ? '<span class="pv"><svg><use href="#i-eye"/></svg>' + fmtFull(p.views) + ' izlenme</span>' : '') +
     (p.likes != null ? '<span><svg><use href="#i-heart"/></svg>' + fmt(p.likes) + '</span>' : '') +
     (p.comments != null ? '<span><svg><use href="#i-chat"/></svg>' + fmt(p.comments) + '</span>' : '') +
     '<span style="color:' + (acc.plat === 'yt' ? '#E50000' : '#5B6CF2') + '">' + esc(acc.name) + '</span></div></div>' +
@@ -1588,7 +1617,7 @@ function chanRow(a) {
       const dv = (tv != null && prevTotalViews(a) != null) ? tv - prevTotalViews(a) : null;
       right = '<div class="f">' + fmt(lo.f) + '</div>' +
         '<div class="d" style="color:#9A9CB0;font-weight:500">' + (tv != null ? fmt(tv) + ' izlenme' : 'izlenme yok') + '</div>' +
-        '<div class="d">' + (dv == null ? '<span class="neu">günlük fark yarın</span>' : dv > 0 ? '<span class="pos"><svg><use href="#i-up"/></svg>+' + fmt(dv) + ' bugün</span>' : dv < 0 ? '<span class="neg"><svg><use href="#i-down"/></svg>' + fmt(dv) + ' bugün</span>' : '<span class="neu">değişim yok</span>') + '</div>';
+        '<div class="d">' + (dv == null ? '<span class="neu">yarın başlar</span>' : dv > 0 ? '<span class="pos"><svg><use href="#i-up"/></svg>+' + fmt(dv) + ' bugün</span>' : dv < 0 ? '<span class="neg"><svg><use href="#i-down"/></svg>' + fmt(dv) + ' bugün</span>' : '<span class="neu">değişim yok</span>') + '</div>';
     } else if (lo.f != null) {
       right = '<div class="f">' + fmt(lo.f) + '</div><div class="d">' +
         (d7 == null ? '<span class="neu">günlük fark yarın</span>' : d7 > 0 ? '<span class="pos"><svg><use href="#i-up"/></svg>+' + fmt(d7) + '</span>' : d7 < 0 ? '<span class="neg"><svg><use href="#i-down"/></svg>' + fmt(d7) + '</span>' : '<span class="neu">0</span>') + '</div>';
@@ -1666,9 +1695,11 @@ function paintDetail() {
     if (tri) {
       if (acc.plat === 'yt' && tvs != null) {
         const best = postsOf(acc).filter(p => p.views != null).map(p => p.views);
+        const total = postsOf(acc).reduce((s, p) => s + (p.views || 0), 0);
+        const avg = best.length ? Math.round(total / best.length) : 0;
         tri.innerHTML = '<div><div class="k">Toplam izlenme</div><div class="v">' + fmt(tvs) + '</div></div>' +
-          '<div><div class="k">En çok izlenen</div><div class="v">' + (best.length ? fmt(Math.max.apply(null, best)) : '—') + '<small>video</small></div></div>' +
-          '<div><div class="k">Video sayısı</div><div class="v">' + (c0.videoCount != null ? fmtFull(c0.videoCount) : '—') + '</div></div>';
+          '<div><div class="k">En çok izlenen</div><div class="v">' + (best.length ? fmt(Math.max.apply(null, best)) : '—') + '<small>izlenme</small></div></div>' +
+          '<div><div class="k">Video başına</div><div class="v">' + (avg ? fmt(avg) : '—') + '<small>ortalama</small></div></div>';
       } else {
         tri.innerHTML = '<div><div class="k">Bugün</div><div class="v">' + (sAll.length ? fmt(sAll[sAll.length - 1].f) : '—') + '</div></div>' +
           '<div><div class="k">En yüksek</div><div class="v">' + (sAll.length ? fmt(Math.max.apply(null, sAll.map(p => p.f))) : '—') + '</div></div>' +
@@ -1678,26 +1709,32 @@ function paintDetail() {
   } catch (e) {}
   try {
     const s8 = serOf(acc, 8);
-    let daily = [], labs = [], mode = 'fark';
-    for (let i = 1; i < s8.length; i++) { daily.push(s8[i].f - s8[i - 1].f); labs.push(dLabel(s8[i].d, 'day')); }
-    daily = daily.slice(-7); labs = labs.slice(-7);
-    if (!daily.filter(v => v > 0).length) {
-      /* Takipçi farkı henüz oluşmadıysa: son videoların/gönderilerin görüntülenmesi */
-      const posts = postsOf(acc).filter(p => p.views != null).slice(0, 10);
-      if (posts.length) {
-        mode = 'izlenme';
-        daily = posts.map(p => p.views).reverse();
-        labs = posts.map(p => p.date ? dLabel(p.date) : '').reverse();
-      }
+    let daily = [], labs = [], mode = 'izlenme';
+    /* Önce izlenme: son içeriklerin izlenmesi (senin için asıl ölçü bu) */
+    const posts = postsOf(acc).filter(p => p.views != null).slice(0, 10);
+    if (posts.length) {
+      daily = posts.map(p => p.views).reverse();
+      labs = posts.map(p => p.date ? dLabel(p.date) : '').reverse();
+    } else {
+      mode = 'fark';
+      for (let i = 1; i < s8.length; i++) { daily.push(s8[i].f - s8[i - 1].f); labs.push(dLabel(s8[i].d, 'day')); }
+      daily = daily.slice(-7); labs = labs.slice(-7);
     }
     const net = daily.reduce((a, b) => a + b, 0);
     document.getElementById('dWeekAside').textContent = !daily.length ? 'veri yok' :
-      (mode === 'izlenme' ? 'son ' + daily.length + ' içerik izlenmesi' : (net >= 0 ? 'net +' + fmt(net) : 'net ' + fmt(net)));
+      (mode === 'izlenme' ? 'son ' + daily.length + ' video izlenmesi' : (net >= 0 ? 'net +' + fmt(net) : 'net ' + fmt(net)));
     const wbox = document.getElementById('dWeekChart');
     wbox.innerHTML = daily.length ? barChartHTML(daily, labs) :
       '<div class="empty" style="padding:16px 6px"><div class="art"><svg><use href="#i-chart"/></svg></div><b>Grafik verisi yok</b>Bu hesap için içerik/geçmiş bulunamadı.</div>';
     if (daily.length) bindBars(wbox);
     document.getElementById('dWeekX').innerHTML = labs.map(l => '<div>' + esc(l) + '</div>').join('');
+    const jl = document.getElementById('dWeekList');
+    if (jl) {
+      const top = postsOf(acc).filter(p => p.views != null).slice(0, 6);
+      jl.innerHTML = top.length ? top.map(p =>
+        '<div class="jsline"><div class="t">' + esc(cleanTitle(p.title).slice(0, 44)) + '</div>' +
+        '<div class="v">' + fmtFull(p.views) + ' izlenme</div></div>').join('') : '';
+    }
   } catch (e) { pushError('Haftalık grafik: ' + (e.message || e)); }
   try {
     const R = +App.areaRange;
@@ -1941,7 +1978,7 @@ const App = {
           const cache = getCache();
           cache.yt = (cache.yt || []).filter(x => x.key !== 'yt' + i).concat([Object.assign({ key: 'yt' + i }, res)]);
           setCache(cache);
-          if (res.subs != null) saveHist(K.histYT, 'yt' + i, { f: res.subs, tv: res.totalViews || 0, c: res.videoCount || 0 }, true);
+          if (res.subs != null) saveHist(K.histYT, 'yt' + i, { f: res.subs, tv: res.totalViews || 0, c: res.videoCount || 0, pv: (res.posts || []).reduce((a, p) => a + (p.views || 0), 0) }, true);
           okCount++;
         } catch (e) {
           const msg = (cfg.name || ('YouTube ' + (i + 1))) + ': ' + (e.message || 'hata');
@@ -2294,6 +2331,6 @@ window.addEventListener('offline', () => setAlerts([{ text: 'İnternet bağlant�
 window.addEventListener('online', () => toast('İnternet geri geldi. Yenilemek için üstteki butonu kullan.'));
 document.addEventListener('DOMContentLoaded', boot);
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6359049addbc0ca',t:'MTc5NjE2NDUxMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6359049addbc0ca',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a635ad6099ef0d37',t:'MTc5NjE2NTcwMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a635ad6099ef0d37',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

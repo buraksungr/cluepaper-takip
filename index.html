@@ -736,9 +736,10 @@ const K = {
   quota: 'panelim_yt_quota',
   welcome: 'panelim_welcomed'
 };
+/* Boş başlar: yanlış kanala bağlanmamak için hiçbir varsayılan ID/handle yok. */
 const DEF_YT = () => [
-  { id: 'UC_x5XG1OV2P6uZZ5FSM9Ttw', name: 'Kanal 1', handle: '@kanal1' },
-  { id: 'UC_x5XG1OV2P6uZZ5FSM9Ttw2', name: 'Kanal 2', handle: '@kanal2' }
+  { id: '', name: 'Kanal 1', handle: '', resolvedFrom: '' },
+  { id: '', name: 'Kanal 2', handle: '', resolvedFrom: '' }
 ];
 const DEF_IG = () => ({ version: 'v23.0', accounts: [{ name: 'Instagram 1', igId: '', token: '' }, { name: 'Instagram 2', igId: '', token: '' }] });
 function getSettings() {
@@ -966,35 +967,50 @@ async function ytGet(path, params, key, cost) {
       reason = (e.errors && e.errors[0] && e.errors[0].reason) || e.status || '';
       message = e.message || '';
     } catch (x) {}
-    if (reason === 'keyInvalid' || r.status === 400) throw new ApiErr('API anahtarı geçersiz görünüyor. Anahtarı kopyalarken eksik veya fazla karakter kalmış olabilir.', 'key');
+    if (reason === 'keyInvalid') throw new ApiErr('API anahtarı geçersiz görünüyor. Anahtarı kopyalarken eksik veya fazla karakter kalmış olabilir.', 'key');
     if (reason === 'API_KEY_HTTP_REFERRER_BLOCKED' || reason === 'ipRefererBlocked') throw new ApiErr('Anahtar bu site adresi için kısıtlı. Google Cloud konsolunda anahtarın "HTTP başvuran siteler" ayarına bu sitenin adresini ekle.', 'referer');
     if (reason === 'quotaExceeded') throw new ApiErr('Günlük YouTube kotası doldu. Kota, Pasifik saatiyle gece yarısı sıfırlanır.', 'quota');
     if (r.status === 403) throw new ApiErr('YouTube erişimi reddedildi (' + (reason || '403') + '). Anahtarın YouTube Data API v3 için açık olduğunu kontrol et.', 'forbidden');
+    if (r.status === 400) throw new ApiErr('YouTube isteği reddedildi (' + (reason || '400') + ').', 'bad');
     throw new ApiErr('YouTube API hatası (' + r.status + ')' + (reason ? ': ' + reason : '') + '.', 'http');
   }
   return r.json();
 }
 
 /* Kanal girdisini UC... kimliğine çevirir.
-   Sıra: doğrudan ID → forHandle (1 birim) → arama (100 birim) */
+   Tahminle ARAMA YAPMAZ (yanlış kanala bağlanmamak için). Sıra:
+   channel/UC… veya UC… → forHandle (@ad) → forUsername (eski adlar) → net hata. */
 async function ytResolveInput(input, key) {
   const raw = String(input || '').trim();
   if (!raw) throw new ApiErr('Kanal bilgisi boş.', 'empty');
   const mUrl = raw.match(/channel\/(UC[\w-]{22})/);
-  if (mUrl) return { id: mUrl[1], usedSearch: false };
-  if (/^UC[\w-]{22}$/.test(raw)) return { id: raw, usedSearch: false };
-  let handle = raw.replace(/^https?:\/\/(www\.)?youtube\.com\//i, '').replace(/^(c|user)\//i, '').replace(/\?.*$/, '').replace(/\/+$/, '').trim();
-  const h = handle.startsWith('@') ? handle : '@' + handle;
-  if (/^@[\w.\-]{2,60}$/.test(h)) {
-    try {
-      const j = await ytGet('channels', { part: 'snippet', forHandle: h }, key, 1);
-      if (j.items && j.items[0]) return { id: j.items[0].id, usedSearch: false };
-    } catch (e) { if (e.code === 'key' || e.code === 'quota') throw e; }
+  if (mUrl) return { id: mUrl[1], how: 'id' };
+  if (/^UC[\w-]{22}$/.test(raw)) return { id: raw, how: 'id' };
+  let handle = null, legacy = null;
+  const hm = raw.match(/(?:^|\/)@([\w.\-]{2,60})/);
+  if (hm) handle = '@' + hm[1];
+  else {
+    const um = raw.match(/(?:\/|^)(?:c|user)\/([\w.\-]{2,60})/i);
+    if (um) { legacy = um[1]; handle = '@' + um[1]; }
+    else {
+      const plain = raw.replace(/^https?:\/\/[^/]+/i, '').replace(/\?.*$/, '').split('/')[0].replace(/^@/, '').trim();
+      if (/^[\w.\-]{2,60}$/.test(plain)) { handle = '@' + plain; legacy = plain; }
+    }
   }
-  const j2 = await ytGet('search', { part: 'snippet', type: 'channel', q: handle.replace(/^@/, ''), maxResults: 1 }, key, 100);
-  const it = j2.items && j2.items[0];
-  if (!it) throw new ApiErr('Kanal bulunamadı: "' + raw + '". @kullanıcı adını veya UC ile başlayan kanal ID\'sini kontrol et.', 'notfound');
-  return { id: it.snippet.channelId, usedSearch: true };
+  const hard = ['key', 'quota', 'referer', 'forbidden'];
+  if (handle) {
+    try {
+      const j = await ytGet('channels', { part: 'snippet', forHandle: handle }, key, 1);
+      if (j.items && j.items[0]) return { id: j.items[0].id, how: 'handle', title: j.items[0].snippet && j.items[0].snippet.title };
+    } catch (e) { if (hard.includes(e.code)) throw e; }
+  }
+  if (legacy) {
+    try {
+      const j = await ytGet('channels', { part: 'snippet', forUsername: legacy }, key, 1);
+      if (j.items && j.items[0]) return { id: j.items[0].id, how: 'legacy', title: j.items[0].snippet && j.items[0].snippet.title };
+    } catch (e) { if (hard.includes(e.code)) throw e; }
+  }
+  throw new ApiErr('"' + raw + '" ile eşleşen kanal bulunamadı. @kullanıcı adını tam yaz (ör. @cluepaper) ya da kanal ID\'sini (UC ile başlar) yapıştır. Yanlış kanalı göstermemek için tahminle arama yapılmıyor.', 'notfound');
 }
 
 function isoToSec(dur) {
@@ -1255,15 +1271,18 @@ const App = {
         const key = 'yt' + i;
         if (!slotCfg || (!slotCfg.id && !slotCfg.handle)) return null;
         try {
-          let chanId = slotCfg.id;
-          if (!chanId || !/^UC[\w-]{22}$/.test(chanId)) {
-            const rr = await ytResolveInput(slotCfg.handle || chanId || '', ytKey);
-            chanId = rr.id;
-            slotCfg.id = chanId; ytAny = true;
+          const h = (slotCfg.handle || '').trim();
+          const idValid = slotCfg.id && /^UC[\w-]{22}$/.test(slotCfg.id);
+          /* handle değiştiyse eski ID'yi kullanmayız; yeniden çözülür */
+          if (!idValid || (h && slotCfg.resolvedFrom !== h)) {
+            const rr = await ytResolveInput(h || slotCfg.id, ytKey);
+            slotCfg.id = rr.id;
+            slotCfg.resolvedFrom = h || rr.id;
+            ytAny = true;
           }
-          const res = await ytFetchChannel(key, chanId, ytKey);
-          if (!slotCfg.name || /^Kanal \d$/.test(slotCfg.name)) { }
-          Object.assign(slotCfg, { id: chanId, name: slotCfg.name, handle: slotCfg.handle });
+          const res = await ytFetchChannel(key, slotCfg.id, ytKey);
+          const names = getSettings().accountNames || {};
+          if (res.name && !names[key]) slotCfg.name = res.name;   /* görünen ad = kanalın gerçek adı */
           return res;
         } catch (e) {
           if (e.code === 'nokey') return null;
@@ -1328,8 +1347,10 @@ const App = {
         toast('Gerçek veri geldi; örnek veri otomatik kapatıldı.');
       }
 
-      /* ---- anahtarsız kurulum bilgisi ---- */
+      /* ---- anahtarsız / eksik kurulum bilgisi ---- */
+      const ytConfigured = ytCfg.filter(c => c && (c.id || c.handle)).length;
       if (!ytKey) alerts.unshift({ text: 'YouTube anahtarı yok. Ayarlar\'dan anahtar ekleyince kanalların güncellenir.', retry: 'settings' });
+      else if (!ytConfigured) alerts.unshift({ text: 'YouTube kanal bilgisi yok. Ayarlar > Hesaplar bölümüne iki kanalın @kullanıcı adını yaz.', retry: 'settings' });
       const igAny = igCfg.accounts.some(a => a.token);
       if (!igAny) alerts.push({ text: 'Instagram bilgisi girilmedi. Elle Veri Girişi ile takip edebilirsin.', retry: 'settings' });
       if (okCount === 0 && (ytPrev.yt0 || igPrev.ig0 || (cache && (cache.yt || []).length + (cache.ig || []).length > 0))) {
@@ -1842,7 +1863,11 @@ function accEditorRows() {
     '<span class="tag" style="margin:0"><i class="tagdot ' + plat + '"></i>' + (plat === 'yt' ? 'YouTube ' + (i + 1) : 'Instagram ' + (i + 1)) + '</span></div>' +
     '<div class="field" style="margin-bottom:7px"><input type="text" data-name="' + k + '" value="' + esc(nameVal || '') + '" placeholder="Görünen ad (ör. ' + (plat === 'yt' ? 'Ana Kanal' : 'Kişisel Hesap') + ')"></div>' +
     sub + '</div>';
-  const ytRows = yt.map((c, i) => row('yt' + i, 'yt', i, names['yt' + i] || c.name, '<div class="field" style="margin-bottom:0"><input type="text" data-yt="' + i + '" value="' + esc(c.handle || c.id || '') + '" placeholder="@kullaniciadi veya UC... kanal ID" spellcheck="false"><div class="hint">' + (c.id ? 'Kanal ID: ' + esc(c.id) : 'Kanal ID\'si ilk doğrulamada bulunur.') + '</div></div>'));
+  const ytRows = yt.map((c, i) => row('yt' + i, 'yt', i, names['yt' + i] || c.name,
+    '<div class="field" style="margin-bottom:0"><input type="text" data-yt="' + i + '" value="' + esc(c.handle || c.id || '') + '" placeholder="@cluepaper veya UC... kanal ID" spellcheck="false">' +
+    '<div class="hint">' + (c.id ? 'Bağlı kanal ID: ' + esc(c.id) + (c.resolvedFrom && c.resolvedFrom !== c.id ? ' — "' + esc(c.resolvedFrom) + '" ile bulundu' : '') : 'Henüz doğrulanmadı. Kaydet ve doğrula\'ya bas.') + '</div>' +
+    (c.id ? '<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn ghost sm" data-ytclear="' + i + '"><svg><use href="#i-refresh"/></svg> Kanalı değiştir</button><button class="btn ghost sm" data-ythist="' + i + '"><svg><use href="#i-trash"/></svg> Geçmişi temizle</button></div>' : '') +
+    '</div>'));
   const igRows = ig.accounts.map((c, i) => {
     const st = igTokenState(c);
     return row('ig' + i, 'ig', i, names['ig' + i] || c.name,
@@ -1903,23 +1928,39 @@ function saveInstagram(silent) {
   return ig;
 }
 async function validateYouTube() {
-  const key = saveYouTube(true);
-  if (!key) { toast('Önce API anahtarını gir.'); return; }
+  const key = saveYouTube(true, true);
+  if (!key) { toast('Önce YouTube API anahtarını gir.'); return; }
   const yt = getYT();
-  const inp = $$('#setAccounts input[data-yt]')[0];
-  const val = (inp && inp.value.trim()) || yt[0].handle || '';
-  if (!val) { toast('Kanal ID veya @kullanıcı adı gir.'); return; }
-  toast('YouTube anahtarı kontrol ediliyor...');
-  try {
-    const r = await ytResolveInput(val, key);
-    if (r.usedSearch) { yt[0].id = r.id; setYT(yt); }
-    const res = await ytFetchChannel('yt0', r.id, key);
-    toast('Bağlantı tamam: ' + res.name);
-    await App.refresh(true);
-  } catch (e) {
-    Sheet.open('<h3>YouTube kontrolü</h3><p class="sd">İstek tamamlanamadı.</p><div class="banner"><svg><use href="#i-warn"/></svg><div>' + esc(e.message || 'Bilinmeyen hata') + '</div></div><button class="btn block" data-close="1">Anladım</button>');
+  const inputs = $$('#setAccounts input[data-yt]');
+  const results = [];
+  for (let i = 0; i < 2; i++) {
+    const val = ((inputs[i] && inputs[i].value) || yt[i].handle || yt[i].id || '').trim();
+    if (!val) { results.push({ i: i, ok: false, msg: 'Kanal bilgisi girilmedi.' }); continue; }
+    try {
+      const rr = await ytResolveInput(val, key);
+      const res = await ytFetchChannel('yt' + i, rr.id, key);
+      yt[i].id = rr.id;
+      yt[i].resolvedFrom = val;
+      yt[i].handle = /^UC[\w-]{22}$/.test(val) ? '' : val;
+      const names = getSettings().accountNames || {};
+      if (!names['yt' + i]) yt[i].name = res.name || yt[i].name;
+      results.push({ i: i, ok: true, name: res.name, subs: res.subs });
+    } catch (e) {
+      results.push({ i: i, ok: false, msg: e.message || 'Bilinmeyen hata' });
+    }
   }
+  setYT(yt);
+  App.paintSettings();
+  const anyOk = results.some(r => r.ok);
+  Sheet.open('<h3>YouTube kontrolü</h3><p class="sd">Girdiğin adlar arandı; bulunan kanallar kendi gerçek adlarıyla listelenir. Doğru kanallar mı bak.</p>' +
+    results.map(r => r.ok
+      ? '<div class="mrow" style="align-items:flex-start"><span style="color:#34C759;flex:0 0 auto;margin-top:3px">' + ico('check') + '</span><span><b>' + esc(r.name) + '</b><br><span class="mx">Kanal ' + (r.i + 1) + ' · ' + (r.subs != null ? fmt(r.subs) + ' abone' : 'abone sayısı gizli') + '</span></span></div>'
+      : '<div class="mrow" style="align-items:flex-start"><span style="color:#E50000;flex:0 0 auto;margin-top:3px">' + ico('warn') + '</span><span>Kanal ' + (r.i + 1) + ': ' + esc(r.msg) + '</span></div>').join('') +
+    (anyOk ? '<div class="note">Ad yanlışsa kanal satırındaki "Kanalı değiştir" düğmesine bas, @kullanıcı adını yeniden yaz ve tekrar doğrula.</div>' : '') +
+    '<button class="btn block" data-close="1">Tamam</button>');
+  if (anyOk) await App.refresh(true);
 }
+
 async function validateInstagram() {
   saveInstagram(true);
   const ig = getIG();
@@ -2017,7 +2058,7 @@ function restoreFrom(obj) {
   }
   if (Array.isArray(obj.yt)) {
     const cur = getYT();
-    obj.yt.forEach((c, i) => { if (cur[i]) { if (c.id) cur[i].id = c.id; if (c.name) cur[i].name = c.name; if (c.handle != null) cur[i].handle = c.handle; } });
+    obj.yt.forEach((c, i) => { if (cur[i]) { if (c.id) cur[i].id = c.id; if (c.name) cur[i].name = c.name; if (c.handle != null) cur[i].handle = c.handle; cur[i].resolvedFrom = c.handle || c.id || ''; } });
     setYT(cur);
   }
   if (obj.ig && obj.ig.accounts) {
@@ -2096,6 +2137,30 @@ bindEye('#ytKeyEye', '#ytKey');
 
 /* ayarlar: kaydet */
 $('#ytSave').addEventListener('click', () => validateYouTube());
+$('#setAccounts').addEventListener('click', e => {
+  const b = e.target.closest('[data-ytclear]');
+  if (b) {
+    const i = +b.dataset.ytclear;
+    const yt = getYT(); yt[i].id = ''; yt[i].resolvedFrom = ''; setYT(yt);
+    App.paintSettings();
+    toast('Kanal ' + (i + 1) + ' bağlantısı sıfırlandı. Yeni @kullanıcı adını yazıp doğrula.');
+    return;
+  }
+  const h = e.target.closest('[data-ythist]');
+  if (h) {
+    const i = +h.dataset.ythist;
+    Sheet.open('<h3>Geçmişi temizle</h3><p class="sd">Kanal ' + (i + 1) + ' için kaydedilmiş tüm günlük veriler ve son içerik listesi silinecek. Bu işlem geri alınamaz; yedek dosyan varsa oradan dönebilirsin.</p><div class="frow"><button class="btn solid" id="ytHistYes">Sil</button><button class="btn ghost" data-close="1">Vazgeç</button></div>');
+    const y = $('#ytHistYes');
+    if (y) y.onclick = () => {
+      const cache = getCache();
+      cache.yt = (cache.yt || []).filter(a => a.key !== 'yt' + i);
+      setCache(cache);
+      const hh = getHist(K.histYT); delete hh['yt' + i]; LS.set(K.histYT, hh);
+      Sheet.close(); App.paintAll();
+      toast('Kanal ' + (i + 1) + ' geçmişi silindi.');
+    };
+  }
+});
 $('#igSave').addEventListener('click', () => validateInstagram());
 /* alan değişince sessizce kaydet (sekme değişince kaybolmasın) */
 ['input', 'change'].forEach(ev => {
@@ -2210,6 +2275,6 @@ function boot() {
 }
 document.addEventListener('DOMContentLoaded', boot);
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a633cb632acd559d',t:'MTc5NjE0NTk2MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a633cb632acd559d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

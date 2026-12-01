@@ -1,0 +1,2215 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Panelim</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Panelim">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#F4F5FA">
+<link rel="manifest" id="manifestLink">
+<link rel="apple-touch-icon" id="appleIcon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F5FA;
+  --card:#FFFFFF;
+  --red:#E50000;
+  --red-dark:#B00000;
+  --pink:#FFC9C9;
+  --pink-soft:#FFE3E3;
+  --blue:#5B6CF2;
+  --blue-mid:#C9D0FA;
+  --blue-soft:#EDEFFE;
+  --ink:#1E1E2D;
+  --mute:#9A9CB0;
+  --green:#34C759;
+  --line:#EEF0F6;
+  --shadow:0 4px 20px rgba(30,30,60,0.06);
+  --r:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  font-size:14px;line-height:1.45;font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  overscroll-behavior:none;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+}
+input,textarea{user-select:text;-webkit-user-select:text;font-family:inherit}
+button{font-family:inherit;font-size:inherit;border:0;background:none;color:inherit;padding:0;cursor:pointer}
+img{display:block}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+svg text{stroke:none}
+svg line,svg path,svg circle,svg rect{paint-order:stroke}
+.hide{display:none!important}
+[hidden]{display:none!important}
+
+.app{max-width:520px;margin:0 auto;min-height:100vh;min-height:100dvh;position:relative}
+
+/* ---------- header ---------- */
+.top{padding:calc(env(safe-area-inset-top, 0px) + 16px) 18px 4px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.top .eyebrow{font-size:11px;color:var(--mute);font-weight:400;letter-spacing:.2px}
+.top h1{margin:1px 0 0;font-size:20px;font-weight:600;letter-spacing:-.3px}
+.top .sub{font-size:11px;color:var(--mute);margin-top:2px}
+.hbtns{display:flex;align-items:center;gap:8px}
+.iconbtn{width:44px;height:44px;border-radius:13px;background:#fff;box-shadow:var(--shadow);display:grid;place-items:center;color:var(--ink);flex:0 0 auto}
+.iconbtn svg{width:20px;height:20px}
+.iconbtn.loading svg{animation:spin .8s linear infinite;color:var(--red)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.datepill{height:36px;border-radius:999px;background:#fff;box-shadow:var(--shadow);display:inline-flex;align-items:center;gap:6px;padding:0 12px;font-size:11.5px;font-weight:500;color:var(--ink)}
+.datepill svg{width:14px;height:14px;color:var(--mute)}
+
+/* ---------- screens ---------- */
+main{padding:0 16px 118px}
+.screen{display:none}
+.screen.active{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.screen.active > *{animation:rise .35s ease both}
+.screen.active > *:nth-child(2){animation-delay:.04s}
+.screen.active > *:nth-child(3){animation-delay:.08s}
+.screen.active > *:nth-child(4){animation-delay:.12s}
+.screen.active > *:nth-child(5){animation-delay:.16s}
+.screen-head{padding-top:6px;margin:0 2px 14px}
+.screen-head h1{margin:0;font-size:20px;font-weight:600;letter-spacing:-.3px}
+.screen-head p{margin:3px 0 0;font-size:12px;color:var(--mute)}
+.backlink{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-size:13px;font-weight:500;color:var(--ink);margin-bottom:2px}
+.backlink svg{width:17px;height:17px}
+
+/* ---------- cards ---------- */
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:18px}
+.card + .card{margin-top:12px}
+.ctitle{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.ctitle h3{margin:0;font-size:15px;font-weight:500}
+.ctitle .aside{font-size:11px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.mt{margin-top:12px}
+.mt-s{margin-top:8px}
+.sec{display:flex;align-items:center;justify-content:space-between;margin:20px 4px 10px}
+.sec h2{margin:0;font-size:15px;font-weight:500}
+.sec .aside{font-size:11px;color:var(--mute)}
+
+/* ---------- hero ---------- */
+.hero{overflow:hidden}
+.hero .label{font-size:11.5px;color:var(--mute)}
+.hero .big{font-size:34px;font-weight:600;letter-spacing:-1.2px;line-height:1.15;margin-top:2px}
+.delta{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;border-radius:999px;padding:3px 8px}
+.delta svg{width:12px;height:12px}
+.delta.up{color:var(--green);background:rgba(52,199,89,.10)}
+.delta.down{color:var(--red);background:var(--pink-soft)}
+.delta.flat{color:var(--mute);background:#F4F5FA}
+.hero .rower{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.hero .chartbox{margin:12px -4px 0}
+.hero .foot{display:flex;justify-content:space-between;margin-top:8px;font-size:10.5px;color:var(--mute)}
+.tri{display:flex;gap:0;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.tri > div{flex:1;padding:0 10px;border-right:1px solid var(--line)}
+.tri > div:first-child{padding-left:0}
+.tri > div:last-child{border-right:0;padding-right:0}
+.tri .k{font-size:10px;color:var(--mute)}
+.tri .v{font-size:14px;font-weight:600;margin-top:1px}
+.tri .v small{font-size:9.5px;font-weight:400;color:var(--mute);margin-left:3px}
+
+/* ---------- channel rows ---------- */
+.chan{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;min-height:44px}
+.chan:last-child{border-bottom:0;padding-bottom:2px}
+.chan:first-of-type{padding-top:2px}
+.ava{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:13px;font-weight:600;flex:0 0 auto}
+.ava.yt{background:var(--pink-soft);color:var(--red)}
+.ava.ig{background:var(--blue-soft);color:var(--blue)}
+.chan .meta{flex:1;min-width:0}
+.chan .nm{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chan .tag{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:var(--mute);margin-top:1px}
+.tagdot{width:5px;height:5px;border-radius:50%;display:inline-block}
+.tagdot.yt{background:var(--red)}
+.tagdot.ig{background:var(--blue)}
+.chan .spark{flex:0 0 54px;opacity:.95}
+.chan .spark svg{width:54px;height:22px}
+.chan .num{text-align:right;flex:0 0 auto;min-width:58px}
+.chan .num .f{font-size:13.5px;font-weight:600;letter-spacing:-.2px}
+.chan .num .d{display:inline-flex;align-items:center;gap:2px;font-size:10px;font-weight:500;margin-top:1px}
+.chan .num .d svg{width:10px;height:10px}
+.pos{color:var(--green)} .neg{color:var(--red)} .neu{color:var(--mute)}
+
+/* ---------- chips / segments ---------- */
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{height:32px;padding:0 13px;border-radius:999px;background:#F4F5FA;color:var(--mute);font-size:11.5px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.chip.on{background:var(--pink-soft);color:var(--red)}
+.chip.blue.on{background:var(--blue-soft);color:var(--blue)}
+.seg{display:flex;background:#F4F5FA;border-radius:12px;padding:3px}
+.seg button{flex:1;height:34px;border-radius:9px;font-size:11.5px;font-weight:500;color:var(--mute)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(30,30,60,.08)}
+.accrow{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
+.accrow::-webkit-scrollbar{display:none}
+.accrow .chip{flex:0 0 auto;height:34px;padding:0 11px;font-size:11px}
+
+/* ---------- charts ---------- */
+.chartwrap{position:relative}
+.bars{display:flex;align-items:stretch;gap:2px;height:128px}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
+.bar{width:11px;border-radius:99px;background:var(--pink-soft);height:0;transition:height .6s cubic-bezier(.2,.8,.2,1)}
+.bar.hi{background:var(--red)}
+.col .ghost{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:11px;height:100%;border-radius:99px;background:transparent}
+.avg{position:absolute;left:0;right:0;border-top:2px dashed var(--pink);z-index:0;pointer-events:none}
+.avg span{position:absolute;right:0;top:-16px;font-size:9px;color:var(--mute)}
+.baseline{position:absolute;left:0;right:0;bottom:0;border-top:1px solid var(--line)}
+.xlab{display:flex;margin-top:8px}
+.xlab div{flex:1;text-align:center;font-size:9.5px;color:var(--mute)}
+.xlab div.on{color:var(--red);font-weight:600}
+.tip{position:absolute;z-index:5;background:#fff;border-radius:9px;box-shadow:0 6px 20px rgba(30,30,60,.16);padding:5px 8px;font-size:10px;font-weight:600;color:var(--red);white-space:nowrap;transform:translateX(-50%);pointer-events:none;line-height:1.3;text-align:center}
+.tip small{display:block;font-size:8.5px;font-weight:400;color:var(--mute)}
+.tip::after{content:'';position:absolute;left:50%;bottom:-3px;width:7px;height:7px;background:#fff;transform:translateX(-50%) rotate(45deg);box-shadow:3px 3px 6px rgba(30,30,60,.05)}
+.tip.under::after{bottom:auto;top:-3px}
+.areachart{display:block;width:100%;height:auto;overflow:visible}
+.areachart .dot{transition:transform .2s ease}
+.areachart tspan{font-family:'Poppins',sans-serif}
+.gridline{stroke:#EEF0F6;stroke-width:1;stroke-dasharray:2 3}
+.ctipbox{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:10.5px;color:var(--mute)}
+.ctipbox b{color:var(--ink);font-weight:600;font-size:11.5px}
+
+/* compare bars */
+.cmpbars{display:flex;align-items:flex-end;gap:14px;height:150px;padding:0 4px}
+.cmpcol{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
+.cmpcol .cbar{width:26px;border-radius:9px 9px 4px 4px;height:0;transition:height .65s cubic-bezier(.2,.8,.2,1)}
+.cmpcol .cbar.yt{background:var(--red)}
+.cmpcol .cbar.ig{background:var(--blue)}
+.cmpcol .cnum{font-size:9.5px;font-weight:600;color:var(--mute);position:absolute;top:2px;left:50%;transform:translateX(-50%);white-space:nowrap}
+.cmpx{margin-top:10px;display:flex;gap:14px;padding:0 4px}
+.cmpx div{flex:1;text-align:center;font-size:9.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.legend{display:flex;gap:14px;font-size:10.5px;color:var(--mute);align-items:center}
+.legend i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px}
+
+/* tables */
+.ktable .krow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);min-height:44px}
+.ktable .krow:last-child{border-bottom:0}
+.ktable .kn{flex:1;min-width:0}
+.ktable .kn .nm{font-size:12.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ktable .kn .tg{font-size:9.5px;color:var(--mute)}
+.ktable .kv{font-size:12px;font-weight:600;text-align:right;flex:0 0 auto}
+.ktable .kvv{flex:0 0 62px;text-align:right}
+.badge{font-size:9.5px;border-radius:6px;padding:2px 6px;font-weight:500}
+.badge.demo{background:var(--pink-soft);color:var(--red)}
+.badge.real{background:rgba(52,199,89,.12);color:#1E9E48}
+.badge.mix{background:var(--blue-soft);color:var(--blue)}
+
+/* ---------- gauge / rings ---------- */
+.gaugebox{display:flex;flex-direction:column;align-items:center;padding-top:4px}
+.gaugebox svg{width:230px;max-width:100%;height:auto}
+.gtext{margin-top:-46px;text-align:center}
+.gtext .cap{font-size:9.5px;color:var(--mute);letter-spacing:.4px;text-transform:uppercase}
+.gtext .num{font-size:30px;font-weight:600;letter-spacing:-1px;line-height:1.1}
+.gtext .sub{font-size:10.5px;color:var(--mute);margin-top:2px}
+.ringcard{padding:14px 12px}
+.ringcard .ringtop{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.ringcard .rname{font-size:11.5px;font-weight:500;line-height:1.25;max-width:96px;overflow:hidden}
+.ringcard .rtg{font-size:9px;color:var(--mute);margin-top:1px;white-space:nowrap}
+.ringcard svg{width:84px;height:84px;flex:0 0 auto}
+.ringcard .rf{font-size:10px;color:var(--mute);margin-top:6px;display:flex;justify-content:space-between;gap:6px}
+.ringcard .rf b{color:var(--ink);font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid2 .card{margin-top:0}
+
+/* ---------- posts ---------- */
+.post{display:flex;gap:11px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.post:last-child{border-bottom:0;padding-bottom:0}
+.post:first-of-type{padding-top:0}
+.thumb{width:44px;height:44px;border-radius:10px;flex:0 0 auto;object-fit:cover;background:#F4F5FA;position:relative;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thfall{position:absolute;inset:0;display:grid;place-items:center;color:#fff}
+.thfall svg{width:18px;height:18px}
+.post .pm{flex:1;min-width:0}
+.post .pt{font-size:12px;font-weight:500;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.post .ps{display:flex;gap:10px;margin-top:3px;font-size:9.5px;color:var(--mute);flex-wrap:wrap}
+.post .ps span{display:inline-flex;align-items:center;gap:3px}
+.post .ps svg{width:10px;height:10px}
+.post .pdate{font-size:9px;color:var(--mute);flex:0 0 auto;align-self:flex-start;margin-top:2px}
+.pimg{position:relative}
+.pimg .ptype{position:absolute;left:4px;bottom:4px;background:rgba(20,20,40,.55);color:#fff;font-size:7.5px;padding:1px 4px;border-radius:4px;font-weight:500;letter-spacing:.2px}
+
+/* ---------- form ---------- */
+.field{margin-bottom:12px}
+.field:last-child{margin-bottom:0}
+.field label{display:block;font-size:11px;color:var(--mute);margin-bottom:5px;font-weight:400}
+.field .hint{font-size:9.5px;color:var(--mute);margin-top:4px;line-height:1.4}
+input[type=text],input[type=password],input[type=date],input[type=number]{
+  width:100%;height:46px;border-radius:12px;border:1px solid #E9EBF3;background:#FAFBFE;
+  padding:0 13px;font-size:16px;color:var(--ink);outline:none;font-weight:400;
+  -webkit-appearance:none;appearance:none;
+}
+input:focus{border-color:var(--pink);background:#fff}
+input::placeholder{color:#C2C4D4}
+.frow{display:flex;gap:8px}
+.frow > *{flex:1}
+.btn{min-height:44px;border-radius:12px;padding:0 18px;background:var(--pink);color:var(--red);font-size:13px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:transform .12s ease,opacity .12s}
+.btn:active{transform:scale(.98)}
+.btn svg{width:17px;height:17px}
+.btn.block{width:100%}
+.btn.ghost{background:#F4F5FA;color:var(--ink)}
+.btn.blue{background:var(--blue-soft);color:var(--blue)}
+.btn.solid{background:var(--red);color:#fff}
+.btn.sm{min-height:38px;font-size:12px;padding:0 14px}
+.btn[disabled]{opacity:.5}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:48px;padding:9px 0;border-bottom:1px solid var(--line)}
+.setrow:last-child{border-bottom:0;padding-bottom:0}
+.setrow .l{font-size:12.5px;font-weight:500}
+.setrow .d{font-size:10px;color:var(--mute);margin-top:1px;line-height:1.4;max-width:240px}
+.sw{width:46px;height:28px;border-radius:999px;background:#E3E5EE;position:relative;transition:background .22s ease;flex:0 0 auto}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18);transition:transform .22s ease}
+.sw.on{background:var(--green)}
+.sw.on::after{transform:translateX(18px)}
+.banner{display:flex;gap:9px;align-items:flex-start;background:#FFF4F4;border:1px solid #FFDCDC;border-radius:12px;padding:10px 12px;font-size:11px;color:var(--red-dark);line-height:1.45;margin-bottom:12px}
+.banner svg{width:15px;height:15px;flex:0 0 auto;margin-top:1px}
+.banner.blue{background:var(--blue-soft);border-color:#DCE1FD;color:#3E4CB8}
+.banner.gray{background:#F7F8FC;border-color:var(--line);color:var(--mute)}
+.banner b{font-weight:600}
+.note{font-size:10.5px;color:var(--mute);line-height:1.5;margin-top:8px}
+.secret{position:relative}
+.secret input{padding-right:44px}
+.secret .eye{position:absolute;right:4px;top:4px;width:40px;height:38px;display:grid;place-items:center;color:var(--mute)}
+.secret .eye svg{width:17px;height:17px}
+hr.sep{border:0;border-top:1px solid var(--line);margin:14px 0}
+.mini{font-size:10px;color:var(--mute);line-height:1.5}
+.stat{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--mute);padding:5px 0}
+.stat b{color:var(--ink);font-weight:600}
+.stat .dot{width:6px;height:6px;border-radius:50%;background:#D6D8E5}
+.stat .dot.ok{background:var(--green)} .stat .dot.err{background:var(--red)} .stat .dot.warn{background:#F5A623}
+
+/* ---------- empty ---------- */
+.empty{text-align:center;padding:22px 8px 18px;color:var(--mute);font-size:11.5px;line-height:1.55}
+.empty .art{width:64px;height:64px;border-radius:20px;background:#F7F8FC;display:grid;place-items:center;margin:0 auto 10px;color:var(--pink)}
+.empty .art svg{width:28px;height:28px}
+.empty b{display:block;color:var(--ink);font-size:12.5px;font-weight:500;margin-bottom:3px}
+
+/* ---------- tabbar ---------- */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;max-width:520px;margin:0 auto;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);
+  padding:5px 8px calc(env(safe-area-inset-bottom, 0px) + 5px);
+  display:flex;
+}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:46px;color:var(--mute);font-size:9.5px;font-weight:500;border-radius:12px}
+.tab svg{width:22px;height:22px}
+.tab.on{color:var(--red)}
+
+/* ---------- strip ---------- */
+#stripHost{max-width:520px;margin:0 auto}
+.strip{display:flex;align-items:center;gap:8px;background:#FFF1F1;color:var(--red-dark);font-size:11px;padding:8px 12px;border-radius:11px;margin:6px 16px 10px;line-height:1.4}
+.strip svg{width:14px;height:14px;flex:0 0 auto}
+.strip button{margin-left:auto;font-size:10.5px;font-weight:600;color:var(--red);text-decoration:underline;flex:0 0 auto}
+
+/* ---------- sheet & modal ---------- */
+.sheetwrap{position:fixed;inset:0;z-index:90;display:none}
+.sheetwrap.open{display:block}
+.sheetbg{position:absolute;inset:0;background:rgba(20,20,40,.38);animation:fade .25s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;background:#fff;border-radius:22px 22px 0 0;padding:8px 18px calc(env(safe-area-inset-bottom, 0px) + 20px);max-height:88vh;max-height:88dvh;overflow:auto;animation:up .3s cubic-bezier(.2,.8,.2,1);-webkit-overflow-scrolling:touch}
+@keyframes up{from{transform:translateY(50px);opacity:.5}to{transform:none;opacity:1}}
+.grab{width:38px;height:4px;border-radius:99px;background:#E7E9F2;margin:2px auto 12px}
+.sheet h3{margin:0 0 3px;font-size:16px;font-weight:600}
+.sheet .sd{font-size:11px;color:var(--mute);margin:0 0 14px;line-height:1.5}
+.sheet .xbtn{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;background:#F4F5FA;display:grid;place-items:center;color:var(--mute)}
+.sheet .xbtn svg{width:15px;height:15px}
+.mrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:11.5px}
+.mrow:last-child{border-bottom:0}
+.mrow .mx{color:var(--mute);flex:0 0 auto}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom, 0px) + 74px);transform:translate(-50%,14px);background:#1E1E2D;color:#fff;font-size:12px;font-weight:400;padding:10px 16px;border-radius:12px;z-index:130;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;max-width:88vw;text-align:center;line-height:1.45}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- welcome ---------- */
+.welcome{position:fixed;inset:0;z-index:110;background:linear-gradient(180deg,#FFFFFF 0%,#FFF6F6 100%);display:flex;flex-direction:column;justify-content:center;padding:32px 26px calc(env(safe-area-inset-bottom, 0px) + 32px);max-width:520px;margin:0 auto}
+.welcome .mark{width:74px;height:74px;border-radius:22px;background:var(--red);display:grid;place-items:center;box-shadow:0 12px 30px rgba(229,0,0,.25)}
+.welcome .mark svg{width:38px;height:38px}
+.welcome h2{font-size:23px;font-weight:600;letter-spacing:-.4px;margin:20px 0 6px}
+.welcome p{font-size:11.5px;color:var(--mute);line-height:1.6;margin:0}
+.welcome .optbox{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:14px 16px;margin:20px 0 22px}
+.welcome .optbox .setrow{padding:4px 0;border:0}
+.welcome .go{width:100%}
+.welcome .tiny{font-size:10px;color:var(--mute);text-align:center;margin-top:12px;line-height:1.5}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></symbol>
+    <symbol id="i-cmp" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V7"/><path d="M17 16v-3"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/></symbol>
+    <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.1a8.4 8.4 0 0 1-1-4 8.4 8.4 0 0 1 8.5-8.4A8.4 8.4 0 0 1 21 11.5z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-7.5 11-7.5S23 12 23 12s-4 7.5-11 7.5S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><circle cx="12" cy="13.5" r="3.2"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3L2.5 20h19z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="17" r=".5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".5"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M3.5 10.5h17"/></symbol>
+    <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></symbol>
+    <symbol id="i-ul" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 3.5v5.7c0 5-3.4 8.6-8 10.8-4.6-2.2-8-5.8-8-10.8V5.5z"/><path d="M9 11.5l2 2 4-4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/></symbol>
+    <symbol id="i-reel" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8.5h18"/><path d="M8.5 3l2.5 5.5"/><path d="M15 3l2.5 5.5"/><path d="M11 13l4.5 2.6L11 18.2z"/></symbol>
+  </defs>
+</svg>
+
+<div id="stripHost"></div>
+
+<div class="app" id="app">
+  <header class="top">
+    <div>
+      <div class="eyebrow">SOSYAL MEDYA PANELİ</div>
+      <h1 id="pageTitle">Genel Bakış</h1>
+      <div class="sub" id="pageSub">Hesapların tek ekranda</div>
+    </div>
+    <div class="hbtns">
+      <button class="datepill" id="datePill" aria-label="Bugünün tarihi"><svg><use href="#i-cal"/></svg><span id="todayShort">—</span></button>
+      <button class="iconbtn" id="btnRefresh" aria-label="Yenile"><svg><use href="#i-refresh"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ GENEL BAKIŞ ============ -->
+    <section class="screen active" id="scr-overview">
+      <div class="card hero">
+        <div class="rower">
+          <div>
+            <div class="label">Toplam takipçi</div>
+            <div class="big" id="heroTotal">—</div>
+          </div>
+          <div id="heroDeltaWrap"></div>
+        </div>
+        <div class="chartbox" id="heroChart"></div>
+        <div class="foot"><span>Son 30 gün</span><span id="heroRange">—</span></div>
+        <div class="tri">
+          <div><div class="k">Bugün</div><div class="v" id="heroToday">—</div></div>
+          <div><div class="k">En yüksek</div><div class="v" id="heroMax">—</div></div>
+          <div><div class="k">Ortalama</div><div class="v" id="heroAvg">—</div></div>
+        </div>
+      </div>
+
+      <div class="sec"><h2>Kanallar</h2><span class="aside" id="chanAside">4 hesap</span></div>
+      <div class="card" id="chanList"></div>
+
+      <div class="grid2" style="margin-top:12px">
+        <div class="card" id="miniViewsCard">
+          <div class="ctitle" style="margin-bottom:8px"><h3 style="font-size:12px">Bugünkü izlenme</h3><svg style="width:15px;height:15px;color:var(--mute)"><use href="#i-eye"/></svg></div>
+          <div style="font-size:24px;font-weight:600;letter-spacing:-.7px" id="miniViews">—</div>
+          <div class="mini" id="miniViewsSub" style="margin-top:2px">—</div>
+        </div>
+        <div class="card" id="miniPostsCard">
+          <div class="ctitle" style="margin-bottom:8px"><h3 style="font-size:12px">Toplam içerik</h3><svg style="width:15px;height:15px;color:var(--mute)"><use href="#i-grid"/></svg></div>
+          <div style="font-size:24px;font-weight:600;letter-spacing:-.7px" id="miniPosts">—</div>
+          <div class="mini" id="miniPostsSub" style="margin-top:2px">—</div>
+        </div>
+      </div>
+
+      <div class="card mt" id="recentCard">
+        <div class="ctitle"><h3>Son içerikler</h3><span class="aside" id="recentAside">—</span></div>
+        <div id="recentList"></div>
+      </div>
+    </section>
+
+    <!-- ============ HESAP DETAYI ============ -->
+    <section class="screen" id="scr-detail">
+      <button class="backlink" id="btnBackDetail"><svg><use href="#i-back"/></svg> Genel Bakış</button>
+      <div class="accrow" id="detailAccounts"></div>
+      <div class="card hero" style="margin-top:8px">
+        <div class="rower">
+          <div>
+            <div class="label" id="dAccName">—</div>
+            <div class="big" id="dAccFollowers">—</div>
+          </div>
+          <div id="dAccDelta"></div>
+        </div>
+        <div class="tri" style="margin-top:12px;border-top:0;padding-top:0">
+          <div><div class="k">Bugün</div><div class="v" id="dToday">—</div></div>
+          <div><div class="k">En yüksek</div><div class="v" id="dMax">—</div></div>
+          <div><div class="k">Ortalama</div><div class="v" id="dAvg">—</div></div>
+        </div>
+      </div>
+
+      <div class="card mt">
+        <div class="ctitle"><h3>Haftalık görünüm</h3><span class="aside" id="dWeekAside">—</span></div>
+        <div class="chartwrap" id="dWeekChart"></div>
+        <div class="xlab" id="dWeekX"></div>
+      </div>
+
+      <div class="card mt">
+        <div class="ctitle"><h3>Takipçi değişimi</h3><div class="seg" id="dRangeSeg" style="width:150px">
+          <button data-r="7" class="on">7G</button><button data-r="30">30G</button><button data-r="90">90G</button>
+        </div></div>
+        <div id="dAreaChart"></div>
+      </div>
+
+      <div class="card mt hide" id="dReachCard"></div>
+
+      <div class="card mt">
+        <div class="ctitle"><h3>En iyi içerikler</h3><span class="aside" id="dBestAside">izlenme / görüntülenme</span></div>
+        <div id="dBestList"></div>
+        <button class="btn ghost block sm" id="btnAllPosts" style="margin-top:12px" hidden>Tüm içerikleri gör</button>
+        <div id="dAllPosts" class="hide" style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px"></div>
+      </div>
+    </section>
+
+    <!-- ============ KARŞILAŞTIR ============ -->
+    <section class="screen" id="scr-compare">
+      <div class="card" style="margin-top:6px">
+        <div class="ctitle"><h3>Takipçi sayısı</h3>
+          <div class="legend"><span><i style="background:var(--red)"></i>YouTube</span><span><i style="background:var(--blue)"></i>Instagram</span></div>
+        </div>
+        <div class="chartwrap">
+          <div class="cmpbars" id="cmpBars"></div>
+          <div class="cmpx" id="cmpX"></div>
+        </div>
+      </div>
+
+      <div class="card mt">
+        <div class="ctitle"><h3>Büyüme</h3>
+          <div class="seg" id="cmpRangeSeg" style="width:150px"><button data-r="7" class="on">7G</button><button data-r="30">30G</button><button data-r="90">90G</button></div>
+        </div>
+        <div class="chartwrap">
+          <div class="cmpbars" id="cmpGrowthBars"></div>
+          <div class="cmpx" id="cmpGrowthX"></div>
+        </div>
+        <div class="note">Çubuk yüksekliği dönem içindeki takipçi artışını gösterir. Negatif değerler sıfır kabul edilir.</div>
+      </div>
+
+      <div class="card mt ktable" id="cmpTableCard">
+        <div class="ctitle"><h3>Özet tablo</h3></div>
+        <div id="cmpTable"></div>
+        <div class="note">Görüntülenme sütunu YouTube'da kanalın toplam izlenmesini, Instagram'da son 20 gönderinin toplam görüntülenmesini gösterir.</div>
+      </div>
+    </section>
+
+    <!-- ============ HEDEFLER ============ -->
+    <section class="screen" id="scr-goals">
+      <div class="card" style="margin-top:6px">
+        <div class="accrow" id="goalChips"></div>
+        <div class="gaugebox">
+          <div id="goalGauge"></div>
+          <div class="gtext" id="goalCenter"></div>
+        </div>
+        <div class="field" style="margin-top:16px">
+          <label id="goalInputLabel">Takipçi hedefi</label>
+          <div class="frow">
+            <input type="number" inputmode="numeric" id="goalInput" placeholder="Örn: 10000">
+            <button class="btn" id="goalSave" style="flex:0 0 92px">Kaydet</button>
+          </div>
+          <div class="hint" id="goalHint">—</div>
+        </div>
+      </div>
+      <div class="sec"><h2>Tüm hedefler</h2></div>
+      <div class="grid2" id="goalCards"></div>
+    </section>
+
+    <!-- ============ AYARLAR ============ -->
+    <section class="screen" id="scr-settings">
+      <div class="screen-head"><h1>Ayarlar</h1><p>Hesaplar, anahtarlar ve yedek</p></div>
+
+      <div class="card" id="setAccountsCard">
+        <div class="ctitle"><h3>Hesaplar</h3><span class="aside">2 YouTube · 2 Instagram</span></div>
+        <div id="setAccounts"></div>
+      </div>
+
+      <div class="card mt">
+        <div class="ctitle"><h3>YouTube</h3><span class="aside" id="ytKeyState">—</span></div>
+        <div class="field">
+          <label>API anahtarı</label>
+          <div class="secret">
+            <input type="password" id="ytKey" placeholder="AIza... ile başlayan anahtar" autocomplete="off" spellcheck="false">
+            <button class="eye" id="ytKeyEye" aria-label="Göster"><svg><use href="#i-eye"/></svg></button>
+          </div>
+          <div class="hint">Anahtar yalnızca bu telefonda saklanır. Sunucuya hiçbir şey gönderilmez.</div>
+        </div>
+        <div class="field">
+          <label>Kota kullanımı</label>
+          <div class="mini" id="ytQuota">—</div>
+        </div>
+        <button class="btn block" id="ytSave"><svg><use href="#i-check"/></svg> Kaydet ve doğrula</button>
+      </div>
+
+      <div class="card mt">
+        <div class="ctitle"><h3>Instagram</h3><span class="aside" id="igKeyState">—</span></div>
+        <div class="banner gray"><svg><use href="#i-info"/></svg><div>Instagram kimliği hesap başına ayrıdır: her hesap için <b>Instagram kullanıcı ID</b> ve <b>erişim anahtarı</b> gerekir. Elinde yoksa bu bölümü boş bırak; hesapları <b>Elle Veri Girişi</b> ile takip edebilirsin.</div></div>
+        <div class="field">
+          <label>Grafik API sürümü</label>
+          <input type="text" id="igVer" inputmode="text" placeholder="v23.0" spellcheck="false">
+          <div class="hint">Meta dokümanındaki güncel sürüm (örn. v23.0). Bir sürüm hata verirse yalnızca bu alanı değiştir.</div>
+        </div>
+        <div id="igCredRows"></div>
+        <button class="btn blue block" id="igSave"><svg><use href="#i-check"/></svg> Kaydet ve doğrula</button>
+      </div>
+
+      <div class="card mt">
+        <div class="ctitle"><h3>Veri</h3><span class="aside" id="dataState">—</span></div>
+        <div class="setrow">
+          <div><div class="l">Son güncelleme</div><div class="d" id="lastUpd">Henüz yenilenmedi</div></div>
+          <button class="btn" id="btnRefresh2" style="flex:0 0 auto"><svg><use href="#i-refresh"/></svg> Yenile</button>
+        </div>
+        <div class="setrow">
+          <div><div class="l">Örnek veriyi göster</div><div class="d">Uydurma 90 günlük veri ile tüm ekranları doldur. Kapatınca gerçek verin görünür.</div></div>
+          <button class="sw" id="swDemo" role="switch" aria-label="Örnek veriyi göster"></button>
+        </div>
+        <div class="setrow">
+          <div><div class="l">Hedefe ulaşınca hatırlat</div><div class="d">Hedef tamamlandığında Hedefler ekranında küçük bir uyarı gösterir. Görsel amaçlı bir anahtardır.</div></div>
+          <button class="sw" id="swGoalNotify" role="switch" aria-label="Hedefe ulaşınca hatırlat"></button>
+        </div>
+        <div class="setrow">
+          <div><div class="l">Elle Veri Girişi</div><div class="d">Instagram verisini elinle kaydet (API gerektirmez).</div></div>
+          <button class="iconbtn" id="btnManual" style="width:40px;height:40px;box-shadow:none;background:#F4F5FA"><svg><use href="#i-plus"/></svg></button>
+        </div>
+      </div>
+
+      <div class="card mt">
+        <div class="ctitle"><h3>Yedekleme</h3></div>
+        <div class="setrow">
+          <div><div class="l">Anahtarlar dahil olsun</div><div class="d">Kapalıyken yedekte API anahtarı ve token bulunmaz. Kapalı tutman önerilir.</div></div>
+          <button class="sw" id="swIncludeSecrets" role="switch" aria-label="Anahtarlar dahil olsun"></button>
+        </div>
+        <div class="banner" id="secBanner"><svg><use href="#i-warn"/></svg><div>Anahtarlar dahil yedek dosyası, hesap erişimlerini içerir. Paylaşma; yalnızca kendi cihazında sakla.</div></div>
+        <div class="frow" style="margin-top:4px">
+          <button class="btn" id="btnBackup" style="flex:1"><svg><use href="#i-dl"/></svg> Yedekle</button>
+          <button class="btn ghost" id="btnRestore" style="flex:1"><svg><use href="#i-ul"/></svg> Geri yükle</button>
+        </div>
+        <input type="file" id="restoreFile" accept=".json,application/json" class="hide">
+        <div class="note" id="backupNote">Yedek dosyası tarayıcının indirme klasörüne kaydedilir. Telefon değişince "Geri yükle" ile aynı dosyayı seç.</div>
+      </div>
+
+      <div class="card mt" id="setGuideCard">
+        <div class="ctitle"><h3>Kurulum rehberi</h3></div>
+        <button class="btn ghost block" id="btnGuide"><svg><use href="#i-info"/></svg> Anahtarlar nereden alınır?</button>
+        <button class="btn ghost block" id="btnSafety" style="margin-top:8px"><svg><use href="#i-shield"/></svg> Güvenlik ve gizlilik notları</button>
+        <div class="note" style="text-align:center">Panelim · tek dosya · sürüm 1.0</div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <button class="tab on" data-scr="overview"><svg><use href="#i-chart"/></svg>Genel Bakış</button>
+    <button class="tab" data-scr="compare"><svg><use href="#i-cmp"/></svg>Karşılaştır</button>
+    <button class="tab" data-scr="goals"><svg><use href="#i-target"/></svg>Hedefler</button>
+    <button class="tab" data-scr="settings"><svg><use href="#i-gear"/></svg>Ayarlar</button>
+  </nav>
+</div>
+
+<!-- sheets -->
+<div class="sheetwrap" id="sheetWrap">
+  <div class="sheetbg" data-close="1"></div>
+  <div class="sheet" id="sheetBox">
+    <div class="grab"></div>
+    <button class="xbtn" data-close="1" aria-label="Kapat"><svg><use href="#i-x"/></svg></button>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<input type="file" id="fileInput" class="hide">
+
+<div class="welcome hide" id="welcome">
+  <div class="mark"><svg viewBox="0 0 24 24" style="fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round"><path d="M5 20v-6"/><path d="M12 20V9"/><path d="M19 20V4"/></svg></div>
+  <h2>Hoş geldin</h2>
+  <p>Bu panel yalnızca senin telefonunda çalışır. Gerçek verilerini görmek için Ayarlar'dan anahtarlarını girebilir ya da hemen örnek veriyle tasarımı inceleyebilirsin.</p>
+  <div class="optbox">
+    <div class="setrow">
+      <div><div class="l">Örnek veriyle başla</div><div class="d">90 günlük uydurma veri ile tüm ekranlar dolu görünür.</div></div>
+      <button class="sw on" id="welcomeDemo" role="switch" aria-label="Örnek veriyle başla"></button>
+    </div>
+  </div>
+  <button class="btn solid go" id="welcomeGo">Başla</button>
+  <div class="tiny">Ayarlar ekranındaki anahtarlar yalnızca bu cihazda saklanır. Dosyanın içinde hiçbir anahtar yoktur.</div>
+</div>
+<script>
+/* ============================================================
+   PANELİM — tek dosya, tamamen tarayıcıda çalışır
+   Hiçbir API anahtarı dosyanın içinde değildir.
+   Anahtarlar yalnızca telefonun localStorage alanında tutulur.
+   ============================================================ */
+'use strict';
+
+/* ---------- kısa yardımcılar ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const LS = {
+  get(k) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+/* Akıllı sayı: 1234 -> "1,2 B"  (Türkçe kısa gösterim) */
+function fmt(n) {
+  n = Number(n);
+  if (!isFinite(n)) return '—';
+  const a = Math.abs(n), neg = n < 0 ? '-' : '';
+  const tr = s => s.replace('.', ',');
+  if (a >= 1e9) return neg + tr((a / 1e9).toFixed(1)) + ' Mr';
+  if (a >= 1e6) return neg + tr((a / 1e6).toFixed(1)) + ' M';
+  if (a >= 1e5) return neg + tr((Math.round(a / 1e3)).toString()) + ' B';
+  if (a >= 10000) return neg + tr((a / 1e3).toFixed(1)) + ' B';
+  return neg + Math.round(a).toLocaleString('tr-TR');
+}
+function fmtFull(n) { return Number(n || 0).toLocaleString('tr-TR'); }
+const dkey = d => { const x = d ? new Date(d) : new Date(); const p = v => String(v).padStart(2, '0'); return x.getFullYear() + '-' + p(x.getMonth() + 1) + '-' + p(x.getDate()); };
+const addDays = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return dkey(d); };
+const diffDays = (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 86400000);
+const DAYS = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];
+const MONTHS = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+function dLabel(iso, style) {
+  const d = new Date(iso + 'T12:00:00');
+  if (style === 'day') return DAYS[d.getDay()];
+  if (style === 'long') return d.getDate() + ' ' + MONTHS[d.getMonth()];
+  return d.getDate() + ' ' + MONTHS[d.getMonth()];
+}
+function dShort(iso) {
+  const d = new Date(iso + 'T12:00:00'), now = new Date(), dd = new Date(now);
+  const diff = diffDays(iso, dkey(now));
+  if (diff === 0) return 'bugün';
+  if (diff === 1) return 'dün';
+  if (diff < 7 && diff > 1) return diff + ' gün önce';
+  return d.getDate() + ' ' + MONTHS[d.getMonth()];
+}
+function timeAgo(ts) {
+  if (!ts) return 'Henüz yenilenmedi';
+  const s = Math.round((Date.now() - ts) / 1000);
+  if (s < 45) return 'az önce';
+  const m = Math.round(s / 60);
+  if (m < 60) return m + ' dk önce';
+  const h = Math.round(m / 60);
+  if (h < 24) return h + ' saat önce';
+  const d = new Date(ts);
+  return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+}
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+/* Safari bazı sürümlerde <use href> yerine xlink:href ister; ikisini birden yazarız. */
+const XLINK = 'http://www.w3.org/1999/xlink';
+function fixUses(root) {
+  (root || document).querySelectorAll('use[href]').forEach(u => {
+    const h = u.getAttribute('href');
+    if (h && !u.getAttribute('xlink:href')) u.setAttributeNS(XLINK, 'xlink:href', h);
+  });
+}
+new MutationObserver(muts => {
+  for (const m of muts) {
+    if (m.type === 'childList' && m.addedNodes) {
+      m.addedNodes.forEach(n => { if (n.nodeType === 1) fixUses(n.parentElement || document); });
+    }
+  }
+}).observe(document.documentElement, { childList: true, subtree: true });
+const ico = (n, cls = '') => '<svg class="' + cls + '"><use href="#i-' + n + '"/></svg>';
+
+/* ---------- kalıcı durum ---------- */
+const K = {
+  settings: 'panelim_settings',
+  yt: 'panelim_yt',
+  ig: 'panelim_ig',
+  manual: 'panelim_manual',
+  goals: 'panelim_goals',
+  histYT: 'panelim_hist_yt',
+  histIG: 'panelim_hist_ig',
+  cache: 'panelim_cache',
+  quota: 'panelim_yt_quota',
+  welcome: 'panelim_welcomed'
+};
+const DEF_YT = () => [
+  { id: 'UC_x5XG1OV2P6uZZ5FSM9Ttw', name: 'Kanal 1', handle: '@kanal1' },
+  { id: 'UC_x5XG1OV2P6uZZ5FSM9Ttw2', name: 'Kanal 2', handle: '@kanal2' }
+];
+const DEF_IG = () => ({ version: 'v23.0', accounts: [{ name: 'Instagram 1', igId: '', token: '' }, { name: 'Instagram 2', igId: '', token: '' }] });
+function getSettings() {
+  return Object.assign({ demo: false, includeSecrets: false, goalNotify: true, lastUpdate: 0, lastOk: 0, accountNames: {}, ytKey: '' }, LS.get(K.settings) || {});
+}
+function setSettings(patch) { const s = Object.assign(getSettings(), patch); LS.set(K.settings, s); return s; }
+function getYT() {
+  const v = LS.get(K.yt);
+  if (v && v.length === 2) return v.map(c => Object.assign({ name: '', handle: '', id: '' }, c));
+  return DEF_YT();
+}
+function setYT(v) { LS.set(K.yt, v); }
+function getIG() { const v = LS.get(K.ig); return (v && v.accounts && v.accounts.length === 2) ? v : DEF_IG(); }
+function getYtKey() { return (getSettings().ytKey || '').trim(); }
+function setIG(v) { LS.set(K.ig, v); }
+function getManual() { return LS.get(K.manual) || {}; }
+function setManual(v) { LS.set(K.manual, v); }
+function getGoals() { return LS.get(K.goals) || {}; }
+function setGoals(v) { LS.set(K.goals, v); }
+function getCache() { return LS.get(K.cache) || { yt: null, ig: null }; }
+function setCache(v) { LS.set(K.cache, v); }
+function getQuota() { return LS.get(K.quota) || null; }
+function setQuota(v) { LS.set(K.quota, v); }
+
+/* Tüm hesapların birleşik listesi. Anahtarlar: yt0, yt1, ig0, ig1  */
+function accounts() {
+  const yt = getYT(), ig = getIG();
+  const names = getSettings().accountNames || {};
+  return [
+    { key: 'yt0', plat: 'yt', slot: 0, name: names.yt0 || yt[0].name || 'Kanal 1' },
+    { key: 'yt1', plat: 'yt', slot: 1, name: names.yt1 || yt[1].name || 'Kanal 2' },
+    { key: 'ig0', plat: 'ig', slot: 0, name: names.ig0 || ig.accounts[0].name || 'Instagram 1' },
+    { key: 'ig1', plat: 'ig', slot: 1, name: names.ig1 || ig.accounts[1].name || 'Instagram 2' }
+  ];
+}
+const accByKey = k => accounts().find(a => a.key === k);
+const acShort = a => esc(a.name.substring(0, 2).toUpperCase());
+
+/* ---------- bildirimler ---------- */
+let toastT = null;
+function toast(msg) {
+  const el = $('#toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2800);
+}
+let alertList = [];
+function setAlerts(list) { alertList = list || []; renderStrip(); }
+function renderStrip() {
+  const host = $('#stripHost');
+  if (!alertList.length) { host.innerHTML = ''; return; }
+  host.innerHTML = alertList.slice(0, 2).map(a =>
+    '<div class="strip">' + ico('warn') + '<span>' + esc(a.text) + '</span>' +
+    (a.retry === 'refresh' ? '<button onclick="UI.refresh(true)">Dene</button>' : (a.retry === 'settings' ? '<button onclick="UI.go(\'settings\')">Ayarlar</button>' : '')) +
+    '</div>').join('');
+}
+
+/* ---------- sheet ---------- */
+const Sheet = {
+  open(html) { $('#sheetBody').innerHTML = html; $('#sheetWrap').classList.add('open'); document.body.style.overflow = 'hidden'; },
+  close() { $('#sheetWrap').classList.remove('open'); document.body.style.overflow = ''; }
+};
+$('#sheetWrap').addEventListener('click', e => { if (e.target.closest('[data-close]')) Sheet.close(); });
+
+/* ---------- manifest + ikon (dosyanın içine gömülü) ---------- */
+function injectIcons() {
+  const base64 = 'iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAKn0lEQVR42u2dXYhU5R/HP885M7Ov/l13bTVtiWIzkMw3XLM3qAikbipMMkivupDoSqLIm38RFIhESNTSTUWw5UU33iyIRaWxiiCkaYZGWJu5urvu6+zOOed5unhmX3TXfdHMmdnvBwaWM3Pm7Jnzmd/5nd+Z5/eYdnAIUSIE+giEhBZCQgshoYWQ0EJCCyGhhZDQQkhoISS0kNBCSGghJLQQEloICS0ktBASWggJLYSEFkJCCwkthIQWQkILIaGFkNBCQgshoYWQ0EJIaCEktJDQQkhoISS0EBJaCCClj0BMwBgI8rHOWnBOQosiFjlJcEniFwGEYdGILaFFPvkMcNbikoRUXR2pxkYA4jNniDs7MYAJAi+2cmhRDDKHixdT29xM/enTLGxrY2FbG/WnT1Pb3Ey4eDHO2rFUpFBPMprWTTI7a0kvX05daythQ4NfPpJeGANA8scfdG7cSHTyZEFHagk913NmY6CsjPrDh0mtWAG5HKTToyLjHEQRZDLEx4/TsX49DA/75QWYUyvlmMuEIdZaKrds8TLnxR2VeUT6TAaiiNSKFVRu2YK11l8oKocWBUU+wpZv2uT/Hi/yZNHcOf/a8SmJhBYFg7UYIFi0aCz9mCY9CRYt8qW8As2hJfRcz6EB19Mzs4jrnH/tuHUltLhp1QpSqSsf05XYggAHDLe2ekGnirrWgjEMt7b6KkKBlu9U5SgFka3FMfFAGsBMdZcvH2WDujrqT5zwqUcU+SrHePLL7IULdNx3H7azs2DzaN0pLPIqxcgt6sy6dWSamggbGnBxTPzTT+QOHSJqb/en4clqx85BGBJfukT3tm3U7dvnZbZ27LVB4JdFEd3bthFfukQQhpDfriK0+NdktklC+eOP87933iGzYcPElLevj8GvvqL39dexXV3XviGSv7mSWb+e+bt3k3nooSuezh06RM+OHeQOHy74298Suohlrt6+nZoPPxwtqV0RNY0ZrRXHp0/T+fTTxGfPTis1QFlTk69LA/Hx4wwfOeLfsgh+yyGhi1TmqhdeYEFLy1h+PNmNDucgjiGdJvntNy42NZF0d2OudZdvknzc5B8UgcwSuggvAJ1zhEuWsOjUKUx1tRdzuopD/qIu29JC14sv+gvFqXLgMLzy1neB5suTfkSypPiErnr5Zcy8eV60mZTPUimwlorNm0nfc4+/kJxqvSTxkT2Oi0pmCV1sJAkGKHvqqelvVV9xHs7XmMOQsiefLOg6soSeKxjj042aGlJ3333lMKlZkF61qrRPYjKlyEilMFff+JgNZWUSWhQQN/o7ZOcktBASWggJLYSEFkJCCwkthIQWQkILIaGFkNBCQgshoYWQ0EJIaCGhhZDQQkhoISS0EDNGve1uargIJo7MHhlC5dQORUIXk8jO+WnSrnqq2DoRSWjJPNYj7v77yaxbR/rOOyEMSdrbGT52jOEjR3BJUhS94iT0HJfZWktm2TJq3niDzJo1vm3AuCnSquOY6Ndf6d29m+yPPxJIal0UFrLMFQ88wG2ff06mqQmyWejuhsuX/aO7G/r6SDc2UtfczLxNmwp6RilF6DmeZpTdey+1H3yASaWgp8f3lJuMgQEIAua//Ta2u5uBAwcUqRWhC4h8O9uanTsxVVUwNHRtmcFHZOcgm2X+m2+SqqnxeXeBTsQjoedadHaO8jVrSK9eDb29U8s8vhIyNESwdCmVGzeWdANFCV1MGIMDyh98cOJkOzOROo4p27DBl/JUm5bQhZBuGCB1112+n/Js0gZj/JTDDQ1js1Up7ZDQhZJ63JJ1hYQWEloICS2EhBZCQgshoYWEFkJCCyGhhZDQYs4z934PPdkMrBq4KqGLkjCEJMFeNSG7Bq5K6OKLys5hk4TUggWUr11LetkyTGUltquL6NQpho8exUaRRo5I6MKX2TmHSaWo2b6dyueeI6ivvzLtiCLi33+n/5NP6N+3T1JL6AKWGQjmzaPu/ffJPPqoH+vX0zPhdamGBmp27SK9bBmXd+9WiwEJXZhCG2Oo27WLzCOPQEeHHx412SjroSHIZqnavh03MMDljz9WpC5CSrdsF4ZYa5m3dSuZJ56Aixf9EKlrjQgJAv+4eJHqV16hfPVqP3BVLQYkdEFcBCYJYUUFVc8/D319Mxu4mr94JAyp3rLFD1xVKU9C3/q9CnBAZvlygqVLYXh45mP1ggAGB8msWkWqqkrtBSR0YeCAVGMjZDKzi7LGQBwT1NYS3nHH2DIhoW955jFVzjyTSJ1SYykJXVBh2t3a9YWEFkJCCyGhhYQWQkILIaGFkNBCSGghoYWQ0EJIaCEktJDQQkjowue//LVcsWyrxH9BWNpC38h4wMk6LN3Mbd2s/+vf/D8l9K3F9vZe36htYyCXw/X3zzzw9fZe32CCIMANDPjIOYP1XTbrX3+d0dl1dUnoYkw1DBCdPOknkJ9NRLMW0mmS8+dJ2tt9i7CpvhT53h+5EyfGpjye5baiX37xk9gHwbXXdw4TBNiBAaITJ/y6s/myGgPGkGtrK+nUozSFthZjDNHZs0SnTkFl5cwPfpJAVRVD331HEkXTn6KtxQBD33/vG9jMVmogu3//zCTLD/7Nfvnl1PJP9sUxBtfby/D+/f6gl2i/kdJNOYzBWktfc/PY2MDpBEgSqKzEnT9PX0sLZqStwXRngyAg9+efDOzdC7W1fkbZ6YgiqK0l9803ZNvaZtbUJkkIgoDBlhbin3/2+zWTbcUxBAF9775L3Nl5XV86CV0AUToIAgZ/+IH+PXtg4UJ/EJNk4sF0zh/0sjIIArp27iT++28v9EwimXMEQUDPnj3kvv0W6uv9+022rrVe5gULSM6coeutt2ZdoXDZLF2bN2M7O73UUeTfd/x+jexrFEEmw9DXX9P33nsE+Q6sJVsH2AH/L9m9cw4ThmSPHMEMDVH28MNQUeEP6HgB0mmYPx97+TLdr71G9uDB62oD5pKEoQMHSDc0kFq50qcF47dlDJSXQ00N0bFjdL76KsmFC7Pro5ffp7ijg+EDByh77DGC224bzZFHtzXSCSoMGfzsM7q2bvXXAyVetjPtvoVFaRMEWGspX7uW6pdeIrNyJUFNjY9uuRxJRwdDBw/S/+mnRO3t1x/F8p1OAaqeeYbKZ58l3diIqa72sg0OEp87x2BrK/1ffIHL5a6/KWQY4pKEoLaW6h07qNi0yfchyV8Au/5+ckePMvDRR2T37vVnGwldWlK7vDjhggWkGhowFRXYnh7ic+dIBgd94/MbbdCYF8fmKy2p228ntWQJhCHJhQvE585hnfO53kxy9Gn2CWuxQJDJkGpsJFy8GBfHJGfOEP/1l+++OnIBOQfaMswdoUcEgFGxRz+EfMSbkIfeUDLn389d9X7/+rZGbrQkyYQDacY9N1eYW0KPl2DkcbPnVxnZzviLwpu9TyOpxRxsBTw3e139l6ff/2pbmvTIn4QRQkILIaGFkNBCSGghoYWQ0EJIaCEktBASWkhoISS0EBJaCAkthIQWEloICS2EhBZCQgshoYWEFkJCCyGhhZDQQkhoIaGFkNBCSGghJLQQElpIaCEktBASWggJLYSEFhJaCAkthIQWQkILCS2EhBZCQgshoYWQ0EJCCyGhhSgk/gFZ9CARkujuOgAAAABJRU5ErkJggg==';
+  $('#appleIcon').href = 'data:image/png;base64,' + base64;
+  const manifest = {
+    name: 'Panelim', short_name: 'Panelim', start_url: '.', scope: '.', display: 'standalone',
+    background_color: '#F4F5FA', theme_color: '#E50000',
+    icons: [
+      { src: 'data:image/png;base64,' + base64, sizes: '180x180', type: 'image/png' },
+      { src: 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(SVG_ICON))), sizes: 'any', type: 'image/svg+xml', purpose: 'any' }
+    ]
+  };
+  const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+  $('#manifestLink').href = URL.createObjectURL(blob);
+}
+const SVG_ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">' +
+  '<rect width="512" height="512" rx="0" fill="#E50000"/>' +
+  '<rect x="132" y="280" width="44" height="90" rx="22" fill="#FFC9C9"/>' +
+  '<rect x="208" y="232" width="44" height="138" rx="22" fill="#FFC9C9"/>' +
+  '<rect x="284" y="168" width="44" height="202" rx="22" fill="#FFFFFF"/>' +
+  '<circle cx="372" cy="126" r="16" fill="#FFFFFF"/></svg>';
+
+/* ---------- üst başlık ---------- */
+const TITLES = {
+  overview: ['Genel Bakış', 'Hesapların tek ekranda'],
+  detail: ['Hesap Detayı', 'Zaman içindeki değişim'],
+  compare: ['Karşılaştır', 'Dört hesap yan yana'],
+  goals: ['Hedefler', 'Takipçi hedefleri'],
+  settings: ['Ayarlar', 'Hesaplar, anahtarlar ve yedek']
+};
+function setTitle(name) {
+  const t = TITLES[name] || TITLES.overview;
+  $('#pageTitle').textContent = t[0];
+  $('#pageSub').textContent = t[1];
+}
+const TAB_OF = { overview: 'overview', detail: 'overview', compare: 'compare', goals: 'goals', settings: 'settings' };
+
+/* ---------- demo verisi (yalnızca yerel, uydurma) ---------- */
+function makeDemo() {
+  const today = dkey();
+  const seedRnd = seed => { let s = seed; return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; };
+  const titles = {
+    yt0: ['Yeni seri başlıyor: kısa kısa ipuçları', 'Bu haftanın öne çıkan 5 sorusu', 'Kamera önünde 3 dakika: günlük rutin', 'Küçük stüdyo, büyük fikirler', 'İzleyici sorularını yanıtladım', 'Bir günde neler değişti?'],
+    yt1: ['Bütçe dostu setup turu', 'Yeni başlayanlar için hızlı rehber', 'Ekipman seçerken nelere bakmalı', 'Kısa bir hafta özeti', 'Kulis: çekim günü nasıl geçti', 'Soru-cevap: en çok merak edilenler'],
+    ig0: ['Sabah rutini, kısa bir özet', 'Stüdyodan bir kare', 'Yeni proje için ilk adım', 'Bu haftanın en sevdiğim karesi', 'Küçük bir ipucu serisi'],
+    ig1: ['Hafta sonu notları', 'Takipçilerden gelen sorular', 'Perde arkası: kayıt günü', 'Yeni düzenlemeler, yeni fikirler', 'Kısa bir motivasyon paylaşımı']
+  };
+  const yt = [], ig = [];
+  const cfg = [
+    { key: 'yt0', plat: 'yt', base: 28400, daily: 46, vpt: 26.5, dayViews: 138000, cs: 342, subs: 28400, tv: 6542000, vid: 186, seed: 11 },
+    { key: 'yt1', plat: 'yt', base: 12150, daily: 21, vpt: 18.2, dayViews: 46200, cs: 57, subs: 12150, tv: 2014000, vid: 96, seed: 23 },
+    { key: 'ig0', plat: 'ig', base: 8620, daily: 13, baseLike: 420, dayViews: 9400, cs: 124, fol: 8620, med: 214, seed: 37 },
+    { key: 'ig1', plat: 'ig', base: 4310, daily: 2, baseLike: 180, dayViews: 5200, cs: 62, fol: 4310, med: 148, seed: 41 }
+  ];
+  cfg.forEach(c => {
+    const rnd = seedRnd(c.seed);
+    const hist = [];
+    let v = c.base - c.daily * 90;
+    for (let i = 89; i >= 0; i--) {
+      const wob = Math.round((rnd() - 0.45) * c.daily * 4);
+      v = Math.max(10, v + c.daily + wob);
+      const d = addDays(today, -i);
+      if (c.plat === 'yt') {
+        hist.push({ date: d, f: v, tv: Math.round(c.tv - c.vpt * (i * 1.05)), c: Math.max(3, c.vid - Math.round(i * 0.42)) });
+      } else {
+        hist.push({ date: d, f: v, m: Math.max(4, c.med - Math.round(i * 0.3)), v: Math.max(0, Math.round(c.dayViews * (0.72 + rnd() * 0.6))) });
+      }
+    }
+    const posts = [];
+    const ptitles = titles[c.key];
+    for (let k = 0; k < 6; k++) {
+      const ago = 1 + k * 4 + Math.round(rnd() * 2);
+      const likes = Math.round((c.baseLike || 480) * (0.6 + rnd() * 1.1));
+      if (c.plat === 'yt') posts.push({ id: 'd' + c.key + k, title: ptitles[k % ptitles.length], date: addDays(today, -ago), thumb: '', views: Math.round(likes * (16 + rnd() * 24)), likes: likes, comments: Math.round(likes * (0.03 + rnd() * 0.05)) });
+      else posts.push({ id: 'd' + c.key + k, title: ptitles[k % ptitles.length], date: addDays(today, -ago), thumb: '', type: k % 3 === 0 ? 'Reel' : 'Gönderi', views: Math.round(likes * (5 + rnd() * 6)), likes: likes, comments: Math.round(likes * (0.02 + rnd() * 0.04)) });
+    }
+    const lastF = hist[hist.length - 1].f;
+    if (c.plat === 'yt') yt.push({ key: c.key, name: 'Örnek Kanal ' + (c.key === 'yt0' ? '1' : '2'), handle: '@ornekkanal' + (c.key === 'yt0' ? '1' : '2'), id: 'demo' + c.key, ok: true, subs: lastF, totalViews: hist[hist.length - 1].tv, videoCount: hist[hist.length - 1].c, dayViews: c.dayViews, hist: hist, posts: posts, fetchedAt: Date.now() });
+    else ig.push({ key: c.key, name: 'Örnek Hesap ' + (c.key === 'ig0' ? '1' : '2'), id: 'demo' + c.key, ok: true, followers: lastF, mediaCount: hist[hist.length - 1].m, dayViews: c.dayViews, reach7: Math.round(lastF * 1.9), reach30: Math.round(lastF * 7.4), profileViews7: Math.round(lastF * 0.2), hist: hist, posts: posts, fetchedAt: Date.now() });
+  });
+  return { yt: yt, ig: ig };
+}
+let DEMO_CACHE = null;
+const demoOn = () => getSettings().demo;
+const demoAnnounced = { done: false };
+
+/* ---------- ekran yönlendirme ---------- */
+const UI = {
+  go(name) {
+    $$('.screen').forEach(s => s.classList.remove('active'));
+    const el = $('#scr-' + name);
+    if (el) el.classList.add('active');
+    $$('.tab').forEach(t => t.classList.toggle('on', t.dataset.scr === TAB_OF[name]));
+    setTitle(name);
+    window.scrollTo({ top: 0 });
+    App.onScreen(name);
+  },
+  refresh(silent) { App.refresh(silent); }
+};
+$$('.tab').forEach(t => t.addEventListener('click', () => UI.go(t.dataset.scr)));
+
+/* bugünün tarihi rozeti */
+(function () {
+  const n = new Date();
+  $('#todayShort').textContent = n.getDate() + ' ' + MONTHS[n.getMonth()];
+  $('#datePill').addEventListener('click', () => UI.go('settings'));
+})();
+
+/* hoş geldin ekranı */
+function maybeWelcome() {
+  if (LS.get(K.welcome)) return;
+  const w = $('#welcome'); w.classList.remove('hide');
+  let demoWanted = true;
+  $('#welcomeDemo').addEventListener('click', function () {
+    demoWanted = !demoWanted;
+    this.classList.toggle('on', demoWanted);
+  });
+  $('#welcomeGo').addEventListener('click', () => {
+    LS.set(K.welcome, true);
+    setSettings({ demo: demoWanted });
+    w.classList.add('hide');
+    App.paintAll();
+    toast(demoWanted ? 'Örnek veri açık. Ayarlar\'dan kapatabilirsin.' : 'Başlıyoruz. Ayarlar\'dan anahtarlarını ekle.');
+  });
+}
+</script>
+<script>
+/* ============================================================
+   API KATMANI — tarayıcıdan doğrudan çağrı
+   Not: YouTube, sitene ekli web adresinden izin verir (CORS).
+   Instagram graph.instagram.com tarayıcıdan çağrıya izin vermez;
+   bu yüzden uygulama hatayı yakalar, çökmez, Elle Veri Girişi'ne yönlendirir.
+   ============================================================ */
+
+async function fetchT(url, opts, ms) {
+  const c = new AbortController();
+  const t = setTimeout(() => c.abort(), ms || 14000);
+  try { return await fetch(url, Object.assign({ signal: c.signal }, opts || {})); }
+  finally { clearTimeout(t); }
+}
+class ApiErr extends Error { constructor(m, code) { super(m); this.code = code || 'err'; } }
+
+/* ---------- YouTube kota takibi (günlük tahmini) ---------- */
+function bumpQuota(n) {
+  const t = dkey(); let q = getQuota();
+  if (!q || q.date !== t) q = { date: t, used: 0 };
+  q.used += n; setQuota(q);
+  const el = $('#ytQuota');
+  if (el) el.textContent = 'Bugün tahmini: ' + q.used + ' birim / 10.000 birim. (Liste: 1, arama: 100 birim)';
+}
+
+/* ---------- YouTube ---------- */
+async function ytGet(path, params, key, cost) {
+  if (!key) throw new ApiErr('YouTube API anahtarı girilmemiş.', 'nokey');
+  const qs = new URLSearchParams(Object.assign({}, params, { key }));
+  const r = await fetchT('https://www.googleapis.com/youtube/v3/' + path + '?' + qs.toString());
+  bumpQuota(cost || 1);
+  if (!r.ok) {
+    let reason = '', message = '';
+    try {
+      const j = await r.json();
+      const e = (j && j.error) || {};
+      reason = (e.errors && e.errors[0] && e.errors[0].reason) || e.status || '';
+      message = e.message || '';
+    } catch (x) {}
+    if (reason === 'keyInvalid' || r.status === 400) throw new ApiErr('API anahtarı geçersiz görünüyor. Anahtarı kopyalarken eksik veya fazla karakter kalmış olabilir.', 'key');
+    if (reason === 'API_KEY_HTTP_REFERRER_BLOCKED' || reason === 'ipRefererBlocked') throw new ApiErr('Anahtar bu site adresi için kısıtlı. Google Cloud konsolunda anahtarın "HTTP başvuran siteler" ayarına bu sitenin adresini ekle.', 'referer');
+    if (reason === 'quotaExceeded') throw new ApiErr('Günlük YouTube kotası doldu. Kota, Pasifik saatiyle gece yarısı sıfırlanır.', 'quota');
+    if (r.status === 403) throw new ApiErr('YouTube erişimi reddedildi (' + (reason || '403') + '). Anahtarın YouTube Data API v3 için açık olduğunu kontrol et.', 'forbidden');
+    throw new ApiErr('YouTube API hatası (' + r.status + ')' + (reason ? ': ' + reason : '') + '.', 'http');
+  }
+  return r.json();
+}
+
+/* Kanal girdisini UC... kimliğine çevirir.
+   Sıra: doğrudan ID → forHandle (1 birim) → arama (100 birim) */
+async function ytResolveInput(input, key) {
+  const raw = String(input || '').trim();
+  if (!raw) throw new ApiErr('Kanal bilgisi boş.', 'empty');
+  const mUrl = raw.match(/channel\/(UC[\w-]{22})/);
+  if (mUrl) return { id: mUrl[1], usedSearch: false };
+  if (/^UC[\w-]{22}$/.test(raw)) return { id: raw, usedSearch: false };
+  let handle = raw.replace(/^https?:\/\/(www\.)?youtube\.com\//i, '').replace(/^(c|user)\//i, '').replace(/\?.*$/, '').replace(/\/+$/, '').trim();
+  const h = handle.startsWith('@') ? handle : '@' + handle;
+  if (/^@[\w.\-]{2,60}$/.test(h)) {
+    try {
+      const j = await ytGet('channels', { part: 'snippet', forHandle: h }, key, 1);
+      if (j.items && j.items[0]) return { id: j.items[0].id, usedSearch: false };
+    } catch (e) { if (e.code === 'key' || e.code === 'quota') throw e; }
+  }
+  const j2 = await ytGet('search', { part: 'snippet', type: 'channel', q: handle.replace(/^@/, ''), maxResults: 1 }, key, 100);
+  const it = j2.items && j2.items[0];
+  if (!it) throw new ApiErr('Kanal bulunamadı: "' + raw + '". @kullanıcı adını veya UC ile başlayan kanal ID\'sini kontrol et.', 'notfound');
+  return { id: it.snippet.channelId, usedSearch: true };
+}
+
+function isoToSec(dur) {
+  const m = String(dur || '').match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
+  if (!m) return 0;
+  return (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0);
+}
+
+async function ytFetchChannel(key, chanId, apiKey) {
+  const ch = await ytGet('channels', { part: 'snippet,statistics,contentDetails', id: chanId }, apiKey, 1);
+  const it = ch.items && ch.items[0];
+  if (!it) throw new ApiErr('Kanal bulunamadı. Kanal ID doğru mu?', 'notfound');
+  const sn = it.snippet || {}, st = it.statistics || {};
+  const uploads = (it.contentDetails || {}).relatedPlaylists ? it.contentDetails.relatedPlaylists.uploads : '';
+  let posts = [], rawItems = [];
+  if (uploads) {
+    const pl = await ytGet('playlistItems', { part: 'snippet,contentDetails', playlistId: uploads, maxResults: 20 }, apiKey, 1);
+    rawItems = (pl.items || []).filter(x => x.contentDetails && x.contentDetails.videoId).slice(0, 20);
+    const ids = rawItems.map(x => x.contentDetails.videoId);
+    if (ids.length) {
+      const vs = await ytGet('videos', { part: 'snippet,statistics,contentDetails', id: ids.join(','), maxResults: 20 }, apiKey, 1);
+      const vmap = {};
+      (vs.items || []).forEach(v => { vmap[v.id] = v; });
+      posts = ids.map(id => {
+        const v = vmap[id]; if (!v) return null;
+        const s = v.snippet || {}, t = v.statistics || {};
+        return {
+          id: id,
+          title: s.title || '(başlıksız)',
+          date: (s.publishedAt || '').slice(0, 10),
+          thumb: (((s.thumbnails || {}).medium || (s.thumbnails || {}).default || {}).url) || '',
+          views: t.viewCount != null ? +t.viewCount : null,
+          likes: t.likeCount != null ? +t.likeCount : null,
+          comments: t.commentCount != null ? +t.commentCount : null
+        };
+      }).filter(Boolean);
+    }
+  }
+  return {
+    key: key,
+    name: sn.title || '',
+    handle: sn.customUrl || '',
+    id: chanId,
+    ok: true,
+    subs: st.hiddenSubscriberCount ? null : (st.subscriberCount != null ? +st.subscriberCount : null),
+    totalViews: st.viewCount != null ? +st.viewCount : null,
+    videoCount: st.videoCount != null ? +st.videoCount : null,
+    posts: posts,
+    fetchedAt: Date.now()
+  };
+}
+
+/* ---------- Instagram ---------- */
+function igBase() {
+  const v = (getIG().version || 'v23.0').trim().replace(/^\/+|\/+$/g, '');
+  return 'https://graph.instagram.com/' + (v || 'v23.0') + '/';
+}
+function igErrFrom(j, status) {
+  const e = (j && j.error) || {};
+  const code = e.code || status;
+  let msg = e.message || ('Instagram API hatası (' + status + ')');
+  if (code === 190 || /expired|invalid.*token|access token/i.test(msg)) return new ApiErr('Instagram erişim anahtarı geçersiz veya süresi dolmuş. Yeni token alıp Ayarlar\'a yapıştır.', 'token');
+  if (code === 4 || code === 17 || code === 32 || /limit/i.test(msg)) return new ApiErr('Instagram istek sınırına takıldı. Kısa bir süre sonra tekrar dene.', 'limit');
+  if (code === 100 || /permission|permission|unsupported/i.test(msg)) return new ApiErr('Instagram bu alanı vermiyor: ' + msg.substring(0, 90), 'field');
+  return new ApiErr(msg.substring(0, 140), 'http');
+}
+/* JSONP yedeği: yalnızca file:// gibi bazı ortamlarda işe yarar; tarayıcı fetch'i CORS'a takılırsa bir kez denenir. */
+let igTransport = null;
+function igJsonp(path, params) {
+  return new Promise((resolve, reject) => {
+    const cb = '__igcb' + Math.floor(Math.random() * 1e9);
+    const qs = new URLSearchParams(Object.assign({}, params, { callback: cb }));
+    qs.set('access_token', qs.get('access_token') || '');
+    const s = document.createElement('script');
+    const to = setTimeout(() => { cleanup(); reject(new ApiErr('Instagram bağlantısı kurulamadı.', 'net')); }, 12000);
+    function cleanup() { clearTimeout(to); delete window[cb]; s.remove(); }
+    window[cb] = (j) => { cleanup(); if (j && j.error) reject(igErrFrom(j, 400)); else resolve(j); };
+    s.onerror = () => { cleanup(); reject(new ApiErr('Instagram bağlantısı kurulamadı.', 'net')); };
+    s.src = igBase() + path + '?' + qs.toString();
+    document.head.appendChild(s);
+  });
+}
+async function igGet(path, params, token) {
+  if (!token) throw new ApiErr('Instagram erişim anahtarı girilmemiş.', 'notoken');
+  const p = Object.assign({}, params, { access_token: token });
+  if (igTransport !== 'jsonp') {
+    try {
+      const r = await fetchT(igBase() + path + '?' + new URLSearchParams(p).toString());
+      const j = await r.json();
+      igTransport = 'fetch';
+      if (!r.ok || (j && j.error)) throw igErrFrom(j, r.status);
+      return j;
+    } catch (e) {
+      if (e instanceof ApiErr) throw e;
+      igTransport = 'jsonp';
+    }
+  }
+  return igJsonp(path, p);
+}
+async function igRefreshToken(token) {
+  if (!token) return null;
+  if (!(window.IGApi && typeof window.IGApi.refreshToken === 'function')) return null;
+  try { return await window.IGApi.refreshToken(token); } catch (e) { return null; }
+}
+const IG_HAS_REFRESH = () => !!(window.IGApi && typeof window.IGApi.refreshToken === 'function');
+
+async function igFetchAccount(acc, slot) {
+  const id = String(acc.igId || '').trim();
+  if (!id) throw new ApiErr('Instagram kullanıcı ID girilmemiş.', 'noid');
+  const me = await igGet(id, { fields: 'user_id,username,followers_count,media_count' }, acc.token);
+  const res = {
+    key: 'ig' + slot, ok: true,
+    name: me.username ? ('@' + me.username) : acc.name,
+    id: me.user_id || id,
+    followers: me.followers_count != null ? +me.followers_count : null,
+    mediaCount: me.media_count != null ? +me.media_count : null,
+    reach7: null, reach30: null, profileViews7: null,
+    posts: [], fetchedAt: Date.now()
+  };
+  /* gönderiler */
+  try {
+    const media = await igGet(id + '/media', {
+      fields: 'id,caption,media_type,media_product_type,permalink,thumbnail_url,media_url,timestamp,like_count,comments_count',
+      limit: 20
+    }, acc.token);
+    const items = (media.data || []).slice(0, 20);
+    res.posts = await Promise.all(items.map(async (m) => {
+      const isVideo = m.media_type === 'VIDEO' || m.media_product_type === 'REELS';
+      let views = null;
+      if (isVideo) {
+        try {
+          const v = await igGet(m.id + '/insights', { metric: 'views' }, acc.token);
+          const dd = (v.data || [])[0];
+          if (dd && dd.values && dd.values[0]) views = +dd.values[0].value;
+        } catch (e) { }
+      }
+      return {
+        id: m.id,
+        title: (m.caption || '').replace(/\s+/g, ' ').trim().substring(0, 120) || (m.media_product_type === 'REELS' ? 'Reel' : 'Gönderi'),
+        date: (m.timestamp || '').slice(0, 10),
+        thumb: m.thumbnail_url || m.media_url || '',
+        type: m.media_product_type === 'REELS' ? 'Reel' : (m.media_type === 'CAROUSEL_ALBUM' ? 'Albüm' : (m.media_type === 'VIDEO' ? 'Video' : 'Gönderi')),
+        views: views,
+        likes: m.like_count != null ? +m.like_count : null,
+        comments: m.comments_count != null ? +m.comments_count : null
+      };
+    }));
+  } catch (e) { if (e.code === 'token') throw e; }
+  /* erişim / profil ziyareti — hata verirse sessizce atla */
+  try {
+    const until = Math.floor(Date.now() / 1000), since = until - 30 * 86400;
+    const r = await igGet(id + '/insights', { metric: 'reach', period: 'day', since, until }, acc.token);
+    const d = (r.data || [])[0];
+    if (d && d.values) {
+      const vals = d.values.map(v => ({ t: v.end_time, v: +v.value || 0 }));
+      res.reach30 = vals.reduce((a, b) => a + b.v, 0);
+      const cut = until - 7 * 86400;
+      res.reach7 = vals.filter(x => new Date(x.t).getTime() / 1000 >= cut).reduce((a, b) => a + b.v, 0);
+    }
+  } catch (e) { }
+  try {
+    const until = Math.floor(Date.now() / 1000), since = until - 7 * 86400;
+    const r = await igGet(id + '/insights', { metric: 'profile_views', period: 'day', since, until }, acc.token);
+    const d = (r.data || [])[0];
+    if (d && d.values) res.profileViews7 = d.values.reduce((a, v) => a + (+v.value || 0), 0);
+  } catch (e) { }
+  return res;
+}
+
+/* ---------- token yenileme (SDK varsa) ---------- */
+async function syncInstagramTokens(force) {
+  if (!IG_HAS_REFRESH()) return;
+  const cfg = getIG(); let changed = false;
+  for (const a of cfg.accounts) {
+    if (!a.token) continue;
+    if (!force && a.refreshedAt && (Date.now() - a.refreshedAt) < 20 * 3600 * 1000) continue;
+    const r = await igRefreshToken(a.token);
+    if (r && r.access_token) {
+      a.token = r.access_token;
+      a.refreshedAt = Date.now();
+      if (r.expires_in) a.expiresAt = Date.now() + (+r.expires_in) * 1000;
+      changed = true;
+    }
+  }
+  if (changed) setIG(cfg);
+}
+function igTokenState(acc) {
+  if (!acc.token) return { level: 'none', text: 'Anahtar yok' };
+  if (!acc.expiresAt) return { level: 'unknown', text: 'Süre bilinmiyor' };
+  const days = Math.floor((acc.expiresAt - Date.now()) / 86400000);
+  if (days < 0) return { level: 'expired', text: 'Süresi dolmuş' };
+  if (days <= 7) return { level: 'soon', text: days + ' gün kaldı' };
+  return { level: 'ok', text: 'Yaklaşık ' + days + ' gün geçerli' };
+}
+
+/* ---------- geçmiş (snapshot) ---------- */
+function getHist(k) { return LS.get(k) || {}; }
+function saveHist(key, accKey, rec, merge) {
+  const h = getHist(key); h[accKey] = h[accKey] || {};
+  const prev = h[accKey][rec.date] || {};
+  h[accKey][rec.date] = merge ? Object.assign(prev, rec) : rec;
+  LS.set(key, h);
+}
+function addManual(entry) {
+  const m = getManual(); const arr = m[entry.acc] || [];
+  const rec = { date: entry.date, f: +entry.followers || 0, m: +entry.posts || 0 };
+  const i = arr.findIndex(x => x.date === rec.date);
+  if (i >= 0) arr[i] = rec; else arr.push(rec);
+  arr.sort((a, b) => a.date < b.date ? -1 : 1);
+  m[entry.acc] = arr; setManual(m);
+}
+function deleteManual(accKey, date) {
+  const m = getManual(); const arr = (m[accKey] || []).filter(x => x.date !== date);
+  m[accKey] = arr; setManual(m);
+}
+</script>
+
+<script>
+/* ============================================================
+   YENİLEME ORKESTRASI
+   ============================================================ */
+const App = {
+  busy: false,
+  screen: 'overview',
+  detailKey: 'yt0',
+  cmpRange: '7',
+  areaRange: '7',
+  goalKey: 'yt0',
+
+  onScreen(name) {
+    this.screen = name;
+    if (name === 'overview') this.paintOverview();
+    if (name === 'detail') this.paintDetail();
+    if (name === 'compare') this.paintCompare();
+    if (name === 'goals') this.paintGoals();
+    if (name === 'settings') this.paintSettings();
+  },
+
+  data() { return demoOn() ? (DEMO_CACHE || (DEMO_CACHE = makeDemo())) : getCache(); },
+  isDemo() { return demoOn(); },
+
+  async refresh(silent) {
+    if (this.busy) return;
+    this.busy = true;
+    const btn = $('#btnRefresh'); btn.classList.add('loading');
+    const alerts = [];
+    try {
+      await syncInstagramTokens(false);
+      const ytCfg = getYT(), igCfg = getIG(), ytKey = getYtKey();
+      const cache = getCache();
+      const ytPrev = {}, igPrev = {};
+      ((cache && cache.yt) || []).forEach(a => { ytPrev[a.key] = a; });
+      ((cache && cache.ig) || []).forEach(a => { igPrev[a.key] = a; });
+      let anyOk = false, ytAny = false;
+
+      /* ---- YouTube ---- */
+      const ytJobs = ytCfg.map((slotCfg, i) => async () => {
+        const key = 'yt' + i;
+        if (!slotCfg || (!slotCfg.id && !slotCfg.handle)) return null;
+        try {
+          let chanId = slotCfg.id;
+          if (!chanId || !/^UC[\w-]{22}$/.test(chanId)) {
+            const rr = await ytResolveInput(slotCfg.handle || chanId || '', ytKey);
+            chanId = rr.id;
+            slotCfg.id = chanId; ytAny = true;
+          }
+          const res = await ytFetchChannel(key, chanId, ytKey);
+          if (!slotCfg.name || /^Kanal \d$/.test(slotCfg.name)) { }
+          Object.assign(slotCfg, { id: chanId, name: slotCfg.name, handle: slotCfg.handle });
+          return res;
+        } catch (e) {
+          if (e.code === 'nokey') return null;
+          const msg = (e.code === 'key' || e.code === 'referer' || e.code === 'quota' || e.code === 'forbidden') ? e.message : (slotCfg.name || ('YouTube ' + (i + 1))) + ': ' + e.message;
+          if (!alerts.some(x => x.text === msg)) alerts.push({ text: msg, retry: (e.code === 'key' || e.code === 'referer' || e.code === 'quota' || e.code === 'forbidden') ? 'settings' : 'refresh' });
+          return null;
+        }
+      });
+      const ytResults = (await Promise.all(ytJobs.map(j => j()))).filter(Boolean);
+      ytAny = ytAny || ytResults.length > 0;
+
+      /* ---- Instagram ---- */
+      const igJobs = igCfg.accounts.map((acc, i) => async () => {
+        if (!acc || !acc.token || !acc.igId) return null;
+        try { return await igFetchAccount(acc, i); }
+        catch (e) {
+          if (e.code === 'token' || e.code === 'notoken' || e.code === 'noid') alerts.push({ text: 'Instagram ' + (i + 1) + ': ' + e.message, retry: 'settings' });
+          else if (e.code === 'net') alerts.push({ text: 'Instagram bağlantısı kurulamadı (tarayıcı engeli olabilir). Elle Veri Girişi kullanılabilir.', retry: 'refresh' });
+          else alerts.push({ text: 'Instagram ' + (i + 1) + ': ' + e.message, retry: 'refresh' });
+          return null;
+        }
+      });
+      const igResults = (await Promise.all(igJobs.map(j => j()))).filter(Boolean);
+
+      /* ---- ayarları geri yaz ---- */
+      /* ayarları geri yaz */
+      setYT(ytCfg);
+      const igStore = getIG();
+      const igMerged = { version: igCfg.version || igStore.version, accounts: igCfg.accounts.map((a, i) => Object.assign({}, igStore.accounts[i] || {}, a)) };
+      setIG(igMerged);
+
+      /* ---- önbellek ---- */
+      const next = { yt: [], ig: [] };
+      accounts().filter(a => a.plat === 'yt').forEach(a => {
+        const r = ytResults.find(x => x.key === a.key) || ytPrev[a.key] || null;
+        if (r) next.yt.push(Object.assign({}, r, { key: a.key }));
+      });
+      accounts().filter(a => a.plat === 'ig').forEach(a => {
+        const r = igResults.find(x => x.key === a.key) || igPrev[a.key] || null;
+        if (r) next.ig.push(Object.assign({}, r, { key: a.key }));
+      });
+      if (next.yt.length || next.ig.length) setCache(next);
+
+      /* ---- snapshot ---- */
+      ytResults.forEach(r => {
+        if (r.ok && r.subs != null) saveHist(K.histYT, r.key, { f: r.subs, tv: r.totalViews != null ? r.totalViews : 0, c: r.videoCount != null ? r.videoCount : 0 }, true);
+      });
+      igResults.forEach(r => {
+        if (r.ok && r.followers != null) saveHist(K.histIG, r.key, { f: r.followers, c: r.mediaCount != null ? r.mediaCount : 0 }, true);
+      });
+
+      const okCount = ytResults.length + igResults.length;
+      const s0 = getSettings();
+      setSettings({
+        lastUpdate: Date.now(),
+        lastOk: okCount > 0 ? Date.now() : (s0.lastOk || 0)
+      });
+
+      if (okCount > 0 && demoOn()) {
+        setSettings({ demo: false });
+        if (!demoAnnounced.done) { demoAnnounced.done = true; }
+        toast('Gerçek veri geldi; örnek veri otomatik kapatıldı.');
+      }
+
+      /* ---- anahtarsız kurulum bilgisi ---- */
+      if (!ytKey) alerts.unshift({ text: 'YouTube anahtarı yok. Ayarlar\'dan anahtar ekleyince kanalların güncellenir.', retry: 'settings' });
+      const igAny = igCfg.accounts.some(a => a.token);
+      if (!igAny) alerts.push({ text: 'Instagram bilgisi girilmedi. Elle Veri Girişi ile takip edebilirsin.', retry: 'settings' });
+      if (okCount === 0 && (ytPrev.yt0 || igPrev.ig0 || (cache && (cache.yt || []).length + (cache.ig || []).length > 0))) {
+        alerts.unshift({ text: 'Veriler çekilemedi; son kaydedilen veriler gösteriliyor.', retry: 'refresh' });
+      }
+      if (!navigator.onLine) alerts.unshift({ text: 'İnternet yok; son kaydedilen veriler gösteriliyor.', retry: 'refresh' });
+
+      /* ---- token süresi uyarıları ---- */
+      igCfg.accounts.forEach((a, i) => {
+        const st = igTokenState(a);
+        if (st.level === 'soon') alerts.push({ text: 'Instagram ' + (i + 1) + ' anahtarı ' + st.text.toLowerCase() + '. Uygulama her açılışta yenilemeyi dener.', retry: 'settings' });
+        if (st.level === 'expired') alerts.push({ text: 'Instagram ' + (i + 1) + ' anahtarının süresi dolmuş. Yeni token gerekiyor.', retry: 'settings' });
+      });
+      setAlerts(alerts);
+
+      if (!silent) toast(okCount ? 'Veriler güncellendi.' : 'Güncelleme tamamlandı; yeni veri yok.');
+      this.paintAll();
+    } catch (e) {
+      setAlerts([{ text: 'Beklenmeyen hata: ' + (e.message || e), retry: 'refresh' }]);
+      this.paintAll();
+    } finally {
+      this.busy = false; $('#btnRefresh').classList.remove('loading');
+    }
+  },
+
+  paintAll() {
+    const s = this.screen;
+    if (s === 'overview') this.paintOverview();
+    if (s === 'detail') this.paintDetail();
+    if (s === 'compare') this.paintCompare();
+    if (s === 'goals') this.paintGoals();
+    if (s === 'settings') this.paintSettings();
+    this.paintGlobal();
+  },
+
+  paintGlobal() {
+    const s = getSettings();
+    /* anahtar yoksa bilgi çubuğunu güncel tut */
+    const noKeys = !getYtKey() && !getIG().accounts.some(a => a.token && a.igId);
+    if (noKeys) {
+      const msg = this.isDemo()
+        ? 'Anahtar eklenmedi. Şu an örnek veri gösteriliyor; gerçek veri için Ayarlar.'
+        : 'Anahtar eklenmedi. Kayıtlı veriler gösteriliyor; Ayarlar ya da Elle Veri Girişi ile ilerleyebilirsin.';
+      const had = alertList.find(a => a.nokey);
+      if (!had || had.text !== msg) {
+        alertList = [{ text: msg, retry: 'settings', nokey: true }].concat(alertList.filter(a => !a.nokey));
+        renderStrip();
+      }
+    } else if (alertList.some(a => a.nokey)) {
+      alertList = alertList.filter(a => !a.nokey); renderStrip();
+    }
+    const el = $('#lastUpd'); if (el) el.textContent = 'Son güncelleme: ' + timeAgo(s.lastUpdate);
+    const ds = $('#dataState');
+    if (ds) ds.textContent = this.isDemo() ? 'Örnek veri açık' : 'Gerçek veri';
+    const sw = $('#swDemo'); if (sw) sw.classList.toggle('on', !!s.demo);
+    const sw2 = $('#swGoalNotify'); if (sw2) sw2.classList.toggle('on', !!s.goalNotify);
+    const sw3 = $('#swIncludeSecrets'); if (sw3) sw3.classList.toggle('on', !!s.includeSecrets);
+    const sb = $('#secBanner'); if (sb) sb.classList.toggle('hide', !s.includeSecrets);
+  }
+};
+
+/* ağ durumu */
+window.addEventListener('offline', () => setAlerts([{ text: 'İnternet bağlantısı kesildi; son kaydedilen veriler gösteriliyor.', retry: 'refresh' }]));
+window.addEventListener('online', () => toast('İnternet geri geldi. Yenilemek için üstteki butonu kullan.'));
+
+/* yenile butonları */
+$('#btnRefresh').addEventListener('click', () => App.refresh(false));
+document.addEventListener('click', e => {
+  const b = e.target.closest('#btnRefresh2');
+  if (b) App.refresh(false);
+});
+</script>
+<script>
+/* ============================================================
+   GRAFİK MOTORU + EKRAN ÇİZİMLERİ
+   ============================================================ */
+let uid = 0;
+const nid = p => p + (++uid);
+
+/* ---- veri yardımcıları ---- */
+function rawOf(acc) {
+  const o = {};
+  if (demoOn()) {
+    const d = App.data(); const arr = (acc.plat === 'yt' ? d.yt : d.ig);
+    const a = arr.find(x => x.key === acc.key);
+    if (!a) return o;
+    a.hist.forEach(h => { o[h.date] = h; });
+    return o;
+  }
+  const src = acc.plat === 'yt' ? (getHist(K.histYT)[acc.key] || {}) : (getHist(K.histIG)[acc.key] || {});
+  Object.assign(o, src);
+  if (acc.plat === 'ig') (getManual()[acc.key] || []).forEach(r => { o[r.date] = Object.assign({}, o[r.date] || {}, r); });
+  return o;
+}
+function serOf(acc, days) {
+  const raw = rawOf(acc); const keys = Object.keys(raw).sort();
+  if (!keys.length) return [];
+  const today = dkey(), start = addDays(today, -(days - 1));
+  const from = keys[0] > start ? keys[0] : start;
+  const out = []; let last = null, d = from;
+  while (d <= today) {
+    if (raw[d]) last = raw[d];
+    if (last && last.f != null) out.push({ d, f: +last.f });
+    d = addDays(d, 1);
+  }
+  return out;
+}
+function liveOf(acc) {
+  const d = App.data();
+  const arr = acc.plat === 'yt' ? d.yt : d.ig;
+  const a = arr ? arr.find(x => x.key === acc.key) : null;
+  const s = serOf(acc, 400);
+  const lastHist = s.length ? s[s.length - 1] : null;
+  return {
+    f: a && a[acc.plat === 'yt' ? 'subs' : 'followers'] != null ? +a[acc.plat === 'yt' ? 'subs' : 'followers'] : (lastHist ? lastHist.f : null),
+    cached: a || null,
+    hist: lastHist
+  };
+}
+function valAt(s, daysAgo) {
+  if (!s.length) return null;
+  const target = addDays(dkey(), -daysAgo);
+  let v = null;
+  for (const p of s) { if (p.d <= target) v = p.f; else break; }
+  return v;
+}
+function deltaN(acc, days) {
+  const s = serOf(acc, 400); if (!s.length) return null;
+  const last = s[s.length - 1].f, prev = valAt(s, days);
+  if (prev == null) return null;
+  return last - prev;
+}
+function totalSeries(days) {
+  const map = {};
+  const today = dkey(); const start = addDays(today, -(days - 1));
+  for (let d = start; d <= today; d = addDays(d, 1)) map[d] = 0;
+  accounts().forEach(a => {
+    const s = serOf(a, days);
+    if (!s.length) { const f = liveOf(a).f; if (f != null) for (const k in map) map[k] += f; return; }
+    const m = {}; s.forEach(p => { m[p.d] = p.f; });
+    let last = s[0].f;
+    for (let d = start; d <= today; d = addDays(d, 1)) { if (m[d] != null) last = m[d]; map[d] += last; }
+  });
+  return Object.keys(map).sort().map(d => ({ d, f: map[d] }));
+}
+function viewsToday(acc) {
+  const lo = liveOf(acc); const c = lo.cached;
+  if (demoOn() && c && c.dayViews != null) return c.dayViews;
+  if (acc.plat === 'yt' && c && c.totalViews != null) {
+    const s = Object.keys(getHist(K.histYT)[acc.key] || {}).sort();
+    const today = dkey(); const prev = s.filter(d => d < today).pop();
+    if (prev) { const tv = (getHist(K.histYT)[acc.key][prev] || {}).tv; if (tv != null) { const v = c.totalViews - tv; if (v >= 0) return v; } }
+  }
+  if (acc.plat === 'ig') {
+    const m = getManual()[acc.key] || []; const today = dkey();
+    const e = m.find(x => x.date === today);
+    if (e && e.v != null) return +e.v;
+    if (c && c.posts) { const t = c.posts.filter(p => p.date === today && p.views != null); if (t.length) return t.reduce((a, b) => a + b.views, 0); }
+  }
+  return null;
+}
+function postsOf(acc) { const c = liveOf(acc).cached; return (c && c.posts) || []; }
+function sumPostsViews(acc) { const p = postsOf(acc).filter(x => x.views != null); return p.length ? p.reduce((a, b) => a + b.views, 0) : null; }
+
+/* ---- çizim parçaları ---- */
+function sparkSVG(vals, color) {
+  const w = 54, h = 22, pad = 2;
+  if (!vals || vals.length < 2) return '<svg width="' + w + '" height="' + h + '"><line x1="2" y1="' + (h / 2) + '" x2="' + (w - 2) + '" y2="' + (h / 2) + '" stroke="#E7E9F2" stroke-width="1.6" stroke-dasharray="3 3"/></svg>';
+  const min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+  const span = (max - min) || 1;
+  const pts = vals.map((v, i) => [pad + i * (w - pad * 2) / (vals.length - 1), h - pad - (v - min) / span * (h - pad * 2)]);
+  const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+  return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '"><path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/></svg>';
+}
+function smoothPath(pts) {
+  if (pts.length < 2) return '';
+  let d = 'M' + pts[0][0].toFixed(1) + ',' + pts[0][1].toFixed(1);
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ' C' + c1[0].toFixed(1) + ',' + c1[1].toFixed(1) + ' ' + c2[0].toFixed(1) + ',' + c2[1].toFixed(1) + ' ' + p2[0].toFixed(1) + ',' + p2[1].toFixed(1);
+  }
+  return d;
+}
+function areaSVG(vals, labels, color) {
+  const W = 320, H = 118, pl = 6, pr = 6, pt = 14, pb = 12;
+  if (!vals || vals.length < 2) {
+    return '<div class="empty" style="padding:18px 6px"><div class="art">' + ico('chart') + '</div><b>Veriler birikiyor</b>Birkaç gün sonra bu grafik dolacak.</div>';
+  }
+  const min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+  const span = (max - min) || Math.max(1, max * 0.02);
+  const pts = vals.map((v, i) => [pl + i * (W - pl - pr) / (vals.length - 1), pt + (1 - (v - min) / span) * (H - pt - pb)]);
+  const line = smoothPath(pts);
+  const gid = nid('ag'), fid = nid('af');
+  const area = line + ' L' + pts[pts.length - 1][0].toFixed(1) + ',' + (H - pb) + ' L' + pts[0][0].toFixed(1) + ',' + (H - pb) + ' Z';
+  const last = pts[pts.length - 1];
+  const gy = pt + (H - pt - pb) * 0.5;
+  return '<svg class="areachart" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" data-w="' + W + '" data-h="' + H + '">' +
+    '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + color + '" stop-opacity=".28"/><stop offset="1" stop-color="' + color + '" stop-opacity="0"/></linearGradient></defs>' +
+    '<line class="gridline" x1="' + pl + '" x2="' + (W - pr) + '" y1="' + gy.toFixed(1) + '" y2="' + gy.toFixed(1) + '"/>' +
+    '<path d="' + area + '" fill="url(#' + gid + ')" stroke="none"/>' +
+    '<path d="' + line + '" fill="none" stroke="' + color + '" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<circle class="dot" cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="4.4" fill="#fff" stroke="' + color + '" stroke-width="2.4"/>' +
+    '</svg>' +
+    '<div class="ctipbox"><span>' + esc(labels[0] || '') + '</span><span>' + esc(labels[1] || '') + '</span><span>' + esc(labels[2] || '') + '</span></div>';
+}
+function gaugeSVG(pct, active) {
+  const r = 80, cx = 105, cy = 96, W = 210, H = 112;
+  const len = Math.PI * r;
+  const p = active ? clamp(pct, 0, 100) / 100 * len : 0;
+  if (!active) {
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:230px;max-width:100%">' +
+      '<path d="M ' + (cx - r) + ' ' + cy + ' A ' + r + ' ' + r + ' 0 0 1 ' + (cx + r) + ' ' + cy + '" fill="none" stroke="#FFE3E3" stroke-width="17" stroke-linecap="round"/>' +
+      '<circle cx="' + (cx - r) + '" cy="' + cy + '" r="4.5" fill="#FFC9C9"/>' +
+      '<circle cx="' + (cx + r) + '" cy="' + cy + '" r="4.5" fill="#FFC9C9"/>' +
+      '</svg>';
+  }
+  const gid = nid('gg');
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:230px;max-width:100%">' +
+    '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF8A8A"/><stop offset="1" stop-color="#E50000"/></linearGradient></defs>' +
+    '<path d="M ' + (cx - r) + ' ' + cy + ' A ' + r + ' ' + r + ' 0 0 1 ' + (cx + r) + ' ' + cy + '" fill="none" stroke="#FFE3E3" stroke-width="17" stroke-linecap="round"/>' +
+    '<path d="M ' + (cx - r) + ' ' + cy + ' A ' + r + ' ' + r + ' 0 0 1 ' + (cx + r) + ' ' + cy + '" fill="none" stroke="url(#' + gid + ')" stroke-width="17" stroke-linecap="round" stroke-dasharray="' + p.toFixed(1) + ' ' + len.toFixed(1) + '"/>' +
+    '<circle cx="' + (cx - r) + '" cy="' + cy + '" r="3" fill="#FFC9C9"/>' +
+    '<circle cx="' + (cx + r) + '" cy="' + cy + '" r="3" fill="#FFC9C9"/>' +
+    '</svg>';
+}
+function ringSVG(pct, color) {
+  const r = 32, c = 42, len = 2 * Math.PI * r;
+  const p = clamp(pct, 0, 100) / 100 * len;
+  return '<svg viewBox="0 0 84 84"><circle cx="' + c + '" cy="' + c + '" r="' + r + '" fill="none" stroke="#FFE3E3" stroke-width="8"/>' +
+    '<circle cx="' + c + '" cy="' + c + '" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="8" stroke-linecap="round" stroke-dasharray="' + p.toFixed(1) + ' ' + (len - p).toFixed(1) + '" transform="rotate(-90 ' + c + ' ' + c + ')"/>' +
+    '<text x="42" y="47" text-anchor="middle" font-size="13" font-weight="600" fill="#1E1E2D">' + Math.round(pct) + '%</text></svg>';
+}
+function barChartHTML(vals, labels, opts) {
+  opts = opts || {};
+  const maxV = Math.max(1, Math.max.apply(null, vals.map(v => Math.abs(v || 0))));
+  const avgV = vals.filter(v => v != null && v > 0).reduce((a, b, i, arr) => a + b / arr.length, 0);
+  const maxIdx = vals.indexOf(Math.max.apply(null, vals));
+  const avgPct = maxV > 0 ? clamp(avgV / maxV, 0, 1) * 100 : 0;
+  let cols = vals.map((v, i) => {
+    const h = v == null ? 0 : (v <= 0 ? 2.5 : Math.max(4, (v / maxV) * 100));
+    return '<div class="col" data-i="' + i + '" data-v="' + (v == null ? '' : v) + '" data-l="' + esc(labels[i] || '') + '">' +
+      '<div class="bar ' + (i === maxIdx ? 'hi' : '') + '" style="height:0%" data-h="' + h.toFixed(1) + '"></div></div>';
+  }).join('');
+  return '<div class="chartwrap" style="height:150px"><div class="bars" style="position:relative;height:128px">' +
+    '<div class="avg" style="bottom:' + avgPct + '%;z-index:1"><span>ort. ' + fmt(Math.round(avgV)) + '</span></div>' +
+    '<div class="baseline"></div>' + cols + '</div>' +
+    '<div class="tip" hidden></div></div>';
+}
+function bindBars(box) {
+  const cols = $$('.col', box);
+  requestAnimationFrame(() => cols.forEach(c => { const b = $('.bar', c); if (b) b.style.height = b.dataset.h + '%'; }));
+  const tip = $('.tip', box);
+  const show = (col, down) => {
+    const v = col.dataset.v, bar = $('.bar', col);
+    if (v === '' || !tip || !bar) return;
+    tip.innerHTML = (Number(v) > 0 ? '+' : '') + fmtFull(Number(v)) + '<small>' + esc(col.dataset.l) + '</small>';
+    tip.hidden = false;
+    const wrap = box.getBoundingClientRect(), cr = col.getBoundingClientRect(), br = bar.getBoundingClientRect();
+    let x = cr.left - wrap.left + cr.width / 2;
+    tip.style.left = x + 'px';
+    tip.style.bottom = Math.max(70, (wrap.bottom - br.top) + 8) + 'px';
+  };
+  cols.forEach(c => c.addEventListener('click', () => show(c)));
+  const hi = cols[Math.max(0, cols.findIndex(c => $('.bar', c) && $('.bar', c).classList.contains('hi')))];
+  setTimeout(() => { if (hi && cols.length) show(hi); }, 60);
+  setTimeout(() => { if (tip) tip.hidden = true; }, 3200);
+}
+function deltaChip(v, label) {
+  if (v == null) return '';
+  const cls = v > 0 ? 'up' : v < 0 ? 'down' : 'flat';
+  const txt = v === 0 ? 'değişim yok' : (v > 0 ? '+' : '') + fmtFull(v) + (label ? ' ' + label : '');
+  return '<span class="delta ' + cls + '">' + (v > 0 ? ico('up') : v < 0 ? ico('down') : '') + txt + '</span>';
+}
+function changeText(v) {
+  if (v == null) return '<span class="neu">veri bekleniyor</span>';
+  if (v > 0) return '<span class="pos">+' + fmtFull(v) + '</span>';
+  if (v < 0) return '<span class="neg">' + fmtFull(v) + '</span>';
+  return '<span class="neu">0</span>';
+}
+const accInitials = a => esc((a.name || '').trim().substring(0, 2).toUpperCase());
+const platTag = p => '<span class="tag"><i class="tagdot ' + p + '"></i>' + (p === 'yt' ? 'YouTube' : 'Instagram') + '</span>';
+
+/* ============ GENEL BAKIŞ ============ */
+App.paintOverview = function () {
+  const accs = accounts();
+  const anyF = accs.some(x => liveOf(x).f != null);
+  const totalNow = accs.reduce((a, x) => { const f = liveOf(x).f; return a + (f || 0); }, 0);
+  const ts = totalSeries(30);
+  const tNow = ts.length ? ts[ts.length - 1].f : totalNow;
+  const tYest = ts.length > 1 ? ts[ts.length - 2].f : null;
+  const dDay = tYest != null ? tNow - tYest : null;
+  $('#heroTotal').textContent = (ts.length || anyF) ? fmt(ts.length ? tNow : totalNow) : '—';
+  $('#heroDeltaWrap').innerHTML = dDay != null ? deltaChip(dDay, 'bugün') : '';
+  const heroVals = ts.map(p => p.f);
+  $('#heroChart').innerHTML = areaSVG(heroVals, ts.length ? [dLabel(ts[0].d, 'long'), '30 gün', 'bugün'] : [], '#E50000');
+  $('#heroRange').textContent = ts.length ? dLabel(ts[0].d, 'long') + ' – bugün' : 'Veri bekleniyor';
+  const vals = ts.map(p => p.f);
+  $('#heroToday').textContent = fmt(tNow || 0);
+  $('#heroMax').textContent = vals.length ? fmt(Math.max.apply(null, vals)) : '—';
+  $('#heroAvg').textContent = vals.length ? fmt(Math.round(vals.reduce((a, b) => a + b, 0) / vals.length)) : '—';
+
+  /* kanal satırları */
+  $('#chanAside').textContent = accs.length + ' hesap';
+  $('#chanList').innerHTML = accs.map(a => {
+    const lo = liveOf(a);
+    const s = serOf(a, 30).slice(-7).map(p => p.f);
+    const d7 = deltaN(a, 7);
+    return '<div class="chan" data-k="' + a.key + '">' +
+      '<div class="ava ' + a.plat + '">' + accInitials(a) + '</div>' +
+      '<div class="meta"><div class="nm">' + esc(a.name) + '</div>' + platTag(a.plat) + '</div>' +
+      '<div class="spark">' + sparkSVG(s, a.plat === 'yt' ? '#E50000' : '#5B6CF2') + '</div>' +
+      '<div class="num"><div class="f">' + (lo.f != null ? fmt(lo.f) : '—') + '</div>' +
+      '<div class="d">' + (d7 == null ? '<span class="neu">veri bekleniyor</span>' : (d7 > 0 ? '<span class="pos">' + ico('up') + '+' + fmt(d7) + '</span>' : d7 < 0 ? '<span class="neg">' + ico('down') + fmt(d7) + '</span>' : '<span class="neu">0</span>')) + '</div></div>' +
+      '<svg style="width:15px;height:15px;color:#C9CBD9;flex:0 0 auto"><use href="#i-chev"/></svg>' +
+      '</div>';
+  }).join('');
+
+  /* mini kartlar */
+  const vt = accs.reduce((a, x) => { const v = viewsToday(x); return a + (v || 0); }, 0);
+  const anyV = accs.some(x => viewsToday(x) != null);
+  $('#miniViews').textContent = anyV ? fmt(vt) : '—';
+  $('#miniViewsSub').textContent = anyV ? 'YouTube + Instagram · bugün' : 'Bu veri anahtar girildikçe dolar';
+  const pc = accs.reduce((a, x) => { const c = liveOf(x).cached; return a + ((c && (c.videoCount != null ? c.videoCount : c.mediaCount)) || 0); }, 0);
+  $('#miniPosts').textContent = pc ? fmt(pc) : '—';
+  $('#miniPostsSub').textContent = 'Video + gönderi sayısı';
+
+  /* son içerikler */
+  const all = [];
+  accs.forEach(a => postsOf(a).forEach(p => all.push(Object.assign({ acc: a }, p))));
+  all.sort((x, y) => (y.date || '').localeCompare(x.date || ''));
+  const top = all.slice(0, 4);
+  $('#recentAside').textContent = top.length ? 'en yeni ' + top.length : '';
+  $('#recentList').innerHTML = top.length ? top.map(p => postRow(p, p.acc)).join('') :
+    '<div class="empty"><div class="art">' + ico('spark') + '</div><b>Veriler birikiyor</b>Anahtar girdiğinde son içerikler burada listelenir.</div>';
+};
+
+function postRow(p, acc) {
+  const badge = p.type || 'Video';
+  const thumb = p.thumb
+    ? '<div class="thumb pimg"><img src="' + esc(p.thumb) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'"><span class="ptype">' + esc(badge) + '</span></div>'
+    : '<div class="thumb pimg" style="background:' + (acc.plat === 'yt' ? '#FFE3E3' : '#EDEFFE') + '"><span class="thfall" style="color:' + (acc.plat === 'yt' ? '#E50000' : '#5B6CF2') + '">' + ico(acc.plat === 'yt' ? 'play' : 'cam') + '</span><span class="ptype">' + esc(badge) + '</span></div>';
+  return '<div class="post">' + thumb +
+    '<div class="pm"><div class="pt">' + esc(p.title || '(başlıksız)') + '</div>' +
+    '<div class="ps">' + (p.views != null ? '<span>' + ico('eye') + fmt(p.views) + '</span>' : '') +
+    (p.likes != null ? '<span>' + ico('heart') + fmt(p.likes) + '</span>' : '') +
+    (p.comments != null ? '<span>' + ico('chat') + fmt(p.comments) + '</span>' : '') +
+    '<span style="color:' + (acc.plat === 'yt' ? '#E50000' : '#5B6CF2') + '">' + esc(acc.name) + '</span></div></div>' +
+    '<div class="pdate">' + esc(dShort(p.date)) + '</div></div>';
+}
+
+/* ============ HESAP DETAYI ============ */
+App.paintDetail = function () {
+  const accs = accounts();
+  if (!accs.find(a => a.key === this.detailKey)) this.detailKey = accs[0].key;
+  const acc = accs.find(a => a.key === this.detailKey);
+  $('#detailAccounts').innerHTML = accs.map(a => '<button class="chip ' + (a.plat === 'ig' ? 'blue' : '') + ' ' + (a.key === acc.key ? 'on' : '') + '" data-k="' + a.key + '">' + esc(a.name) + '</button>').join('');
+  const lo = liveOf(acc);
+  $('#dAccName').textContent = acc.name;
+  $('#dAccFollowers').textContent = lo.f != null ? fmt(lo.f) : '—';
+  const sAll = serOf(acc, 400);
+  const d1 = deltaN(acc, 1), d7 = deltaN(acc, 7);
+  $('#dAccDelta').innerHTML = d1 != null ? deltaChip(d1, 'günlük') : (d7 != null ? deltaChip(d7, 'haftalık') : '');
+  const vals30 = sAll.slice(-30).map(p => p.f);
+  const todayV = sAll.length ? sAll[sAll.length - 1].f : lo.f;
+  $('#dToday').textContent = todayV != null ? fmt(todayV) : '—';
+  $('#dMax').textContent = sAll.length ? fmt(Math.max.apply(null, sAll.map(p => p.f))) : '—';
+  $('#dAvg').textContent = vals30.length ? fmt(Math.round(vals30.reduce((a, b) => a + b, 0) / vals30.length)) : '—';
+
+  /* haftalık barlar: son 7 günün günlük net artışı */
+  const s8 = serOf(acc, 8);
+  let daily = [], labs = [];
+  for (let i = 1; i < s8.length; i++) { daily.push(s8[i].f - s8[i - 1].f); labs.push(dLabel(s8[i].d, 'day')); }
+  if (daily.length) { daily = daily.slice(-7); labs = labs.slice(-7); }
+  if (!daily.length && s8.length === 1) { daily = [0]; labs = [dLabel(s8[0].d, 'day')]; }
+  $('#dWeekAside').textContent = daily.reduce((a, b) => a + b, 0) >= 0 ? 'net +' + fmt(daily.reduce((a, b) => a + b, 0)) : 'net ' + fmt(daily.reduce((a, b) => a + b, 0));
+  const wbox = $('#dWeekChart');
+  wbox.innerHTML = daily.length ? barChartHTML(daily, labs) :
+    '<div class="empty" style="padding:16px 6px"><div class="art">' + ico('chart') + '</div><b>Yeterli geçmiş yok</b>Günlük değişim birkaç gün içinde görünür.</div>';
+  if (daily.length) bindBars(wbox);
+  $('#dWeekX').innerHTML = labs.map((l, i) => '<div class="' + (i === daily.indexOf(Math.max.apply(null, daily)) ? 'on' : '') + '">' + esc(l) + '</div>').join('');
+
+  /* alan grafiği */
+  const R = +this.areaRange;
+  const s = serOf(acc, R);
+  const avals = s.map(p => p.f);
+  const lbls = s.length ? [dLabel(s[0].d, 'long'), s.length > 2 ? dLabel(s[Math.floor(s.length / 2)].d, 'long') : '', 'bugün'] : [];
+  $('#dAreaChart').innerHTML = areaSVG(avals, lbls, acc.plat === 'yt' ? '#E50000' : '#5B6CF2') +
+    (s.length ? '<div class="ctipbox" style="margin-top:8px"><span>' + R + ' günde</span><b style="color:' + (avals[avals.length - 1] >= avals[0] ? '#34C759' : '#E50000') + '">' + (avals[avals.length - 1] - avals[0] >= 0 ? '+' : '') + fmtFull(avals[avals.length - 1] - avals[0]) + '</b><span>' + fmt(avals[0]) + ' → ' + fmt(avals[avals.length - 1]) + '</span></div>' : '');
+  $$('#dRangeSeg button').forEach(b => b.classList.toggle('on', b.dataset.r === String(this.areaRange)));
+
+  /* erişim (yalnızca Instagram ve veri varsa) */
+  const rc = $('#dReachCard'), cached = lo.cached;
+  if (acc.plat === 'ig' && cached && (cached.reach7 != null || cached.reach30 != null || cached.profileViews7 != null)) {
+    rc.classList.remove('hide');
+    rc.innerHTML = '<div class="ctitle"><h3>Erişim</h3><span class="aside">son 30 gün</span></div><div class="tri" style="border-top:0;padding-top:0;margin-top:0">' +
+      '<div><div class="k">7 gün erişim</div><div class="v">' + (cached.reach7 != null ? fmt(cached.reach7) : '—') + '</div></div>' +
+      '<div><div class="k">30 gün erişim</div><div class="v">' + (cached.reach30 != null ? fmt(cached.reach30) : '—') + '</div></div>' +
+      '<div><div class="k">Profil ziyareti</div><div class="v">' + (cached.profileViews7 != null ? fmt(cached.profileViews7) : '—') + '<small>7G</small></div></div></div>' +
+      '<div class="note">Bu metrikler küçük hesaplarda boş gelebilir; boş değerler hata sayılmaz.</div>';
+  } else rc.classList.add('hide');
+
+  /* en iyi içerikler */
+  const posts = postsOf(acc).slice().sort((a, b) => ((b.views == null ? -1 : b.views) - (a.views == null ? -1 : a.views)) || ((b.likes || 0) - (a.likes || 0)));
+  const best = posts.slice(0, 3);
+  $('#dBestAside').textContent = acc.plat === 'yt' ? 'izlenme' : 'görüntülenme / beğeni';
+  $('#dBestList').innerHTML = best.length ? best.map(p => postRow(p, acc)).join('') :
+    '<div class="empty"><div class="art">' + ico('spark') + '</div><b>Henüz içerik yok</b>Anahtar girdiğinde en iyi içerikler burada görünür.</div>';
+  const allBtn = $('#btnAllPosts'), allBox = $('#dAllPosts');
+  if (posts.length > 3) {
+    allBtn.hidden = false;
+    allBtn.textContent = (this.showAllPosts ? 'Listeyi kapat' : 'Son ' + posts.length + ' içeriğin tümünü gör');
+    allBox.classList.toggle('hide', !this.showAllPosts);
+    if (this.showAllPosts) allBox.innerHTML = posts.map(p => postRow(p, acc)).join('');
+  } else { allBtn.hidden = true; allBox.classList.add('hide'); allBox.innerHTML = ''; }
+};
+
+/* ============ KARŞILAŞTIR ============ */
+App.paintCompare = function () {
+  const accs = accounts();
+  const vals = accs.map(a => { const lo = liveOf(a); return lo.f || 0; });
+  const maxV = Math.max.apply(null, vals) || 1;
+  $('#cmpBars').innerHTML = accs.map((a, i) =>
+    '<div class="cmpcol"><div style="font-size:9.5px;font-weight:600;color:#9A9CB0;margin-bottom:4px;white-space:nowrap">' + fmt(vals[i]) + '</div>' +
+    '<div class="cbar ' + a.plat + '" style="height:0%" data-h="' + Math.max(4, vals[i] / maxV * 100).toFixed(1) + '"></div></div>').join('');
+  $('#cmpX').innerHTML = accs.map(a => '<div>' + esc(a.name) + '</div>').join('');
+  requestAnimationFrame(() => $$('#cmpBars .cbar').forEach(b => { b.style.height = b.dataset.h + '%'; }));
+
+  const R = +this.cmpRange;
+  const gr = accs.map(a => deltaN(a, R));
+  const gmax = Math.max(1, Math.max.apply(null, gr.map(v => Math.abs(v || 0))));
+  $('#cmpGrowthBars').innerHTML = accs.map((a, i) => {
+    const v = gr[i];
+    const h = v == null ? 0 : (v <= 0 ? 2 : Math.max(4, v / gmax * 100));
+    const col = v == null ? '#C9CBD9' : (v < 0 ? '#E50000' : (a.plat === 'yt' ? '#E50000' : '#5B6CF2'));
+    return '<div class="cmpcol"><div style="font-size:9.5px;font-weight:600;color:' + (v != null && v < 0 ? '#E50000' : '#9A9CB0') + ';margin-bottom:4px;white-space:nowrap">' + (v == null ? '—' : (v > 0 ? '+' : '') + fmt(v)) + '</div>' +
+      '<div class="cbar" style="background:' + col + ';height:0%" data-h="' + h.toFixed(1) + '"></div></div>';
+  }).join('');
+  $('#cmpGrowthX').innerHTML = accs.map(a => '<div>' + esc(a.name) + '</div>').join('');
+  requestAnimationFrame(() => $$('#cmpGrowthBars .cbar').forEach(b => { b.style.height = b.dataset.h + '%'; }));
+  $$('#cmpRangeSeg button').forEach(b => b.classList.toggle('on', b.dataset.r === String(this.cmpRange)));
+
+  $('#cmpTable').innerHTML = accs.map(a => {
+    const lo = liveOf(a), c = lo.cached;
+    const d7 = deltaN(a, 7);
+    const gPct = (d7 != null && lo.f) ? (d7 / Math.max(1, (lo.f - d7)) * 100) : null;
+    const content = c ? (c.videoCount != null ? c.videoCount : c.mediaCount) : null;
+    const views = c ? (a.plat === 'yt' ? c.totalViews : sumPostsViews(a)) : null;
+    return '<div class="krow" data-k="' + a.key + '">' +
+      '<div class="kn"><div class="nm">' + esc(a.name) + '</div><div class="tg">' + (a.plat === 'yt' ? 'YouTube' : 'Instagram') + '</div></div>' +
+      '<div class="kvv"><div style="font-size:9px;color:#9A9CB0">takipçi</div><div class="kv" style="font-size:11.5px">' + (lo.f != null ? fmt(lo.f) : '—') + '</div></div>' +
+      '<div class="kvv"><div style="font-size:9px;color:#9A9CB0">7G büyüme</div><div style="font-size:11.5px;font-weight:600">' + (gPct == null ? '<span class="neu">—</span>' : '<span class="' + (gPct >= 0 ? 'pos' : 'neg') + '">' + (gPct >= 0 ? '+' : '') + gPct.toFixed(1).replace('.', ',') + '%</span>') + '</div></div>' +
+      '<div class="kvv"><div style="font-size:9px;color:#9A9CB0">içerik</div><div class="kv" style="font-size:11.5px">' + (content != null ? fmtFull(content) : '—') + '</div></div>' +
+      '<div class="kvv" style="flex:0 0 48px"><div style="font-size:9px;color:#9A9CB0">' + (a.plat === 'yt' ? 'izlenme' : 'gönderi gö.)') + '</div><div class="kv" style="font-size:11.5px">' + (views != null ? fmt(views) : '—') + '</div></div>' +
+      '</div>';
+  }).join('');
+};
+
+/* ============ HEDEFLER ============ */
+App.paintGoals = function () {
+  const accs = accounts();
+  const goals = getGoals();
+  if (!accs.find(a => a.key === this.goalKey)) this.goalKey = accs[0].key;
+  const acc = accs.find(a => a.key === this.goalKey);
+  const cur = liveOf(acc).f || 0;
+  const goal = +goals[acc.key] || 0;
+  const pct = goal > 0 ? cur / goal * 100 : 0;
+
+  $('#goalChips').innerHTML = accs.map(a => '<button class="chip ' + (a.plat === 'ig' ? 'blue' : '') + ' ' + (a.key === acc.key ? 'on' : '') + '" data-k="' + a.key + '">' + esc(a.name) + '</button>').join('');
+  $('#goalGauge').innerHTML = gaugeSVG(pct, goal > 0);
+  $('#goalCenter').innerHTML = '<div class="cap">' + (goal > 0 ? 'tamamlandı' : 'hedef belirle') + '</div>' +
+    '<div class="num" style="color:' + (pct >= 100 ? '#34C759' : '#E50000') + '">' + (goal > 0 ? Math.round(pct) + '%' : '—') + '</div>' +
+    '<div class="sub">' + fmt(cur) + (goal > 0 ? ' / ' + fmt(goal) : ' takipçi') + '</div>';
+  $('#goalInput').value = goal || '';
+  $('#goalInputLabel').textContent = acc.name + ' için takipçi hedefi';
+  const d7 = deltaN(acc, 7);
+  let hint = 'Hedef girip Kaydet\'e bas. İlerleme bu ekranda ve Hedefler sekmesinde görünür.';
+  if (goal > 0) {
+    const left = goal - cur;
+    if (left <= 0) hint = 'Hedefe ulaşıldı. Yeni bir hedef belirleyebilirsin.';
+    else {
+      hint = fmt(left) + ' takipçi kaldı.';
+      if (d7 && d7 > 0) hint += ' Haftalık ' + fmt(d7) + ' hızla yaklaşık ' + Math.ceil(left / d7) + ' hafta sürer.';
+    }
+  }
+  $('#goalHint').textContent = hint;
+
+  $('#goalCards').innerHTML = accs.map(a => {
+    const c = liveOf(a).f || 0, g = +goals[a.key] || 0;
+    const p = g > 0 ? c / g * 100 : 0;
+    return '<div class="card ringcard" data-k="' + a.key + '" style="cursor:pointer">' +
+      '<div class="ringtop"><div><div class="rname">' + esc(a.name) + '</div><div class="rtg">' + (a.plat === 'yt' ? 'YouTube' : 'Instagram') + '</div></div>' +
+      ringSVG(Math.min(100, p), p >= 100 ? '#34C759' : (a.plat === 'yt' ? '#E50000' : '#5B6CF2')) + '</div>' +
+      '<div class="rf"><span>' + fmt(c) + '</span><span>' + (g > 0 ? '<b>' + fmt(g) + '</b>' : 'hedef yok') + '</span></div></div>';
+  }).join('');
+
+  const done = accs.filter(a => { const g = +goals[a.key] || 0; const c = liveOf(a).f || 0; return g > 0 && c >= g; });
+  if (done.length && getSettings().goalNotify) {
+    setAlerts([{ text: done.map(a => a.name).join(', ') + ' hedefe ulaştı.' }].concat(alertList.filter(x => !/hedefe ulaştı/.test(x.text))));
+  }
+};
+
+/* ============ AYARLAR ============ */
+function accEditorRows() {
+  const yt = getYT(), ig = getIG(), names = getSettings().accountNames || {};
+  const row = (k, plat, i, nameVal, sub) =>
+    '<div style="padding:10px 0;border-bottom:1px solid var(--line)">' +
+    '<div style="display:flex;align-items:center;gap:8px;margin-bottom:7px"><span class="ava ' + plat + '" style="width:28px;height:28px;border-radius:8px;font-size:10px">' + esc((nameVal || (plat === 'yt' ? 'K' : 'I')).substring(0, 2).toUpperCase()) + '</span>' +
+    '<span class="tag" style="margin:0"><i class="tagdot ' + plat + '"></i>' + (plat === 'yt' ? 'YouTube ' + (i + 1) : 'Instagram ' + (i + 1)) + '</span></div>' +
+    '<div class="field" style="margin-bottom:7px"><input type="text" data-name="' + k + '" value="' + esc(nameVal || '') + '" placeholder="Görünen ad (ör. ' + (plat === 'yt' ? 'Ana Kanal' : 'Kişisel Hesap') + ')"></div>' +
+    sub + '</div>';
+  const ytRows = yt.map((c, i) => row('yt' + i, 'yt', i, names['yt' + i] || c.name, '<div class="field" style="margin-bottom:0"><input type="text" data-yt="' + i + '" value="' + esc(c.handle || c.id || '') + '" placeholder="@kullaniciadi veya UC... kanal ID" spellcheck="false"><div class="hint">' + (c.id ? 'Kanal ID: ' + esc(c.id) : 'Kanal ID\'si ilk doğrulamada bulunur.') + '</div></div>'));
+  const igRows = ig.accounts.map((c, i) => {
+    const st = igTokenState(c);
+    return row('ig' + i, 'ig', i, names['ig' + i] || c.name,
+      '<div class="field" style="margin-bottom:7px"><input type="text" data-igid="' + i + '" value="' + esc(c.igId || '') + '" placeholder="Instagram kullanıcı ID (sayı)" inputmode="numeric" spellcheck="false"></div>' +
+      '<div class="field" style="margin-bottom:7px"><input type="password" data-igtoken="' + i + '" value="' + esc(c.token || '') + '" placeholder="Erişim anahtarı (token)" autocomplete="off" spellcheck="false"><div class="hint">Anahtar durumu: <b style="color:' + (st.level === 'ok' ? '#1E9E48' : st.level === 'soon' || st.level === 'unknown' ? '#B07C00' : st.level === 'expired' ? '#E50000' : '#9A9CB0') + '">' + esc(st.text) + '</b></div></div>' +
+      '<div class="field" style="margin-bottom:0"><label style="margin-bottom:4px">Anahtarın bitiş tarihi (isteğe bağlı)</label><input type="date" data-igexp="' + i + '" value="' + (c.expiresAt ? dkey(new Date(c.expiresAt)) : '') + '"><div class="hint">Meta token alırken yaklaşık bitiş tarihini not edip buraya girersen, bitmeden 7 gün önce uyarı çıkar.</div></div>');
+  });
+  return ytRows.join('') + igRows.join('');
+}
+App.paintSettings = function () {
+  const active = document.activeElement;
+  const inside = active && $('#setAccounts') && $('#setAccounts').contains(active);
+  if (!inside) $('#setAccounts').innerHTML = accEditorRows();
+  $('#restoreFile').accept = '.json,application/json';
+  const yt = getYT(), ig = getIG();
+  $('#ytKey').value = getYtKey();
+  $('#ytKeyState').textContent = getYtKey() ? 'Anahtar kayıtlı' : 'Anahtar yok';
+  $('#igVer').value = ig.version || 'v23.0';
+  const hasTok = ig.accounts.some(a => a.token);
+  $('#igKeyState').textContent = hasTok ? 'Anahtar kayıtlı' : 'Anahtar yok';
+  const st = igTokenState(ig.accounts.find(a => a.token) || {});
+  const warn = $('#igTokenWarn');
+  const q = getQuota();
+  $('#ytQuota').textContent = q ? ('Bugün tahmini: ' + q.used + ' / 10.000 birim kullanıldı. Liste 1, arama 100 birim sayar.') : 'Henüz kullanım yok. Liste 1, arama 100 birim sayar.';
+  this.paintGlobal();
+  if (hasTok && st.level === 'unknown') {
+    /* sessiz bilgi: SDK olmadığı için süre bilinmiyor */
+  }
+};
+
+/* ---- ayar kaydetme ---- */
+function collectAccountEdits() {
+  const names = Object.assign({}, getSettings().accountNames || {});
+  const yt = getYT(), ig = getIG();
+  $$('#setAccounts input[data-name]').forEach(inp => { names[inp.dataset.name] = inp.value.trim(); });
+  $$('#setAccounts input[data-yt]').forEach(inp => { const i = +inp.dataset.yt; yt[i].handle = inp.value.trim(); yt[i].name = names['yt' + i] || yt[i].name; });
+  $$('#setAccounts input[data-igid]').forEach(inp => { const i = +inp.dataset.igid; ig.accounts[i].igId = inp.value.trim(); });
+  $$('#setAccounts input[data-igtoken]').forEach(inp => { const i = +inp.dataset.igtoken; ig.accounts[i].token = inp.value.trim(); ig.accounts[i].name = names['ig' + i] || ig.accounts[i].name; });
+  $$('#setAccounts input[data-igexp]').forEach(inp => { const i = +inp.dataset.igexp; const v = inp.value; ig.accounts[i].expiresAt = v ? new Date(v + 'T23:59:59').getTime() : null; });
+  setSettings({ accountNames: names });
+  setYT(yt); setIG(ig);
+}
+function saveYouTube(silent, noPaint) {
+  collectAccountEdits();
+  const key = $('#ytKey').value.trim();
+  setSettings({ ytKey: key });
+  if (!noPaint) App.paintSettings();
+  if (!silent) toast(key ? 'YouTube ayarları kaydedildi.' : 'YouTube anahtarı temizlendi.');
+  return key;
+}
+function saveInstagram(silent) {
+  collectAccountEdits();
+  const ig = getIG();
+  ig.version = ($('#igVer').value || 'v23.0').trim();
+  setIG(ig);
+  App.paintSettings();
+  if (!silent) toast('Instagram ayarları kaydedildi.');
+  return ig;
+}
+async function validateYouTube() {
+  const key = saveYouTube(true);
+  if (!key) { toast('Önce API anahtarını gir.'); return; }
+  const yt = getYT();
+  const inp = $$('#setAccounts input[data-yt]')[0];
+  const val = (inp && inp.value.trim()) || yt[0].handle || '';
+  if (!val) { toast('Kanal ID veya @kullanıcı adı gir.'); return; }
+  toast('YouTube anahtarı kontrol ediliyor...');
+  try {
+    const r = await ytResolveInput(val, key);
+    if (r.usedSearch) { yt[0].id = r.id; setYT(yt); }
+    const res = await ytFetchChannel('yt0', r.id, key);
+    toast('Bağlantı tamam: ' + res.name);
+    await App.refresh(true);
+  } catch (e) {
+    Sheet.open('<h3>YouTube kontrolü</h3><p class="sd">İstek tamamlanamadı.</p><div class="banner"><svg><use href="#i-warn"/></svg><div>' + esc(e.message || 'Bilinmeyen hata') + '</div></div><button class="btn block" data-close="1">Anladım</button>');
+  }
+}
+async function validateInstagram() {
+  saveInstagram(true);
+  const ig = getIG();
+  const idx = ig.accounts.findIndex(a => a.token && a.igId);
+  if (idx < 0) { toast('En az bir hesap için ID ve anahtar gir.'); return; }
+  toast('Instagram bağlantısı deneniyor...');
+  try {
+    const res = await igFetchAccount(ig.accounts[idx], idx);
+    toast('Bağlantı tamam: ' + res.name);
+    await App.refresh(true);
+  } catch (e) {
+    Sheet.open('<h3>Instagram bağlantısı</h3><p class="sd">Bu hata beklenen bir durum olabilir. Tarayıcıdan yapılan Instagram çağrıları Meta tarafından engellenebiliyor.</p><div class="banner"><svg><use href="#i-warn"/></svg><div>' + esc(e.message || 'Bağlantı kurulamadı') + '</div></div><p class="sd">Bu durumda <b>Elle Veri Girişi</b> ile devam edebilirsin; tüm grafikler çalışmaya devam eder.</p><div class="frow"><button class="btn" id="toManual">Elle Veri Girişi</button><button class="btn ghost" data-close="1">Kapat</button></div>');
+    const b = $('#toManual'); if (b) b.onclick = () => { Sheet.close(); openManual(); };
+  }
+}
+
+/* ---- elle veri girişi ---- */
+let manualSheetKey = 'ig0';
+function openManual(key) {
+  manualSheetKey = key || manualSheetKey;
+  const acc = accByKey(manualSheetKey) || accounts()[2];
+  const list = (getManual()[acc.key] || []).slice().sort((a, b) => a.date < b.date ? 1 : -1).slice(0, 6);
+  Sheet.open(
+    '<h3>Elle Veri Girişi</h3><p class="sd">API olmadan takip etmek için her gün takipçi ve gönderi sayısını yaz. Bugünün değeri tekrar girilirse güncellenir, çoğaltılmaz.</p>' +
+    '<div class="chips" style="margin-bottom:14px">' + accounts().filter(a => a.plat === 'ig').map(a => '<button class="chip blue ' + (a.key === acc.key ? 'on' : '') + '" data-mk="' + a.key + '">' + esc(a.name) + '</button>').join('') + '</div>' +
+    '<div class="field"><label>Takipçi sayısı</label><input type="number" inputmode="numeric" id="mFol" placeholder="ör. 1250" value="' + (liveOf(acc).f || '') + '"></div>' +
+    '<div class="field"><label>Gönderi sayısı</label><input type="number" inputmode="numeric" id="mPosts" placeholder="ör. 84" value="' + (liveOf(acc).cached && liveOf(acc).cached.mediaCount || '') + '"></div>' +
+    '<div class="field"><label>Tarih</label><input type="date" id="mDate" value="' + dkey() + '" max="' + dkey() + '"></div>' +
+    '<button class="btn blue block" id="mSave"><svg><use href="#i-check"/></svg> Kaydet</button>' +
+    '<hr class="sep"><div class="ctitle" style="margin-bottom:6px"><h3 style="font-size:12.5px">Son elle girişler</h3><span class="aside">sil</span></div>' +
+    (list.length ? list.map(r => '<div class="mrow"><span class="mx" style="flex:0 0 74px">' + esc(dLabel(r.date, 'long')) + '</span><span style="flex:1"><b>' + fmtFull(r.f) + '</b> takipçi <span class="mx">·</span> ' + (r.m != null ? r.m + ' gönderi' : '—') + '</span><button data-mdel="' + esc(r.date) + '" style="width:38px;height:38px;display:grid;place-items:center;flex:0 0 auto;color:#E50000"><svg style="width:15px;height:15px;color:#E50000"><use href="#i-trash"/></svg></button></div>').join('') : '<div class="mini">Henüz kayıt yok.</div>')
+  );
+  $$('#sheetBody [data-mk]').forEach(b => b.onclick = () => openManual(b.dataset.mk));
+  $$('#sheetBody [data-mdel]').forEach(b => b.onclick = () => {
+    deleteManual(acc.key, b.dataset.mdel);
+    toast('Kayıt silindi.');
+    openManual(acc.key); App.paintAll();
+  });
+  $('#mSave').onclick = () => {
+    const f = +$('#mFol').value, m = +$('#mPosts').value, dt = $('#mDate').value || dkey();
+    if (!f || f < 0) { toast('Geçerli bir takipçi sayısı gir.'); return; }
+    addManual({ acc: acc.key, date: dt, followers: f, posts: m || 0 });
+    toast('Kaydedildi: ' + dstr(dt));
+    openManual(acc.key);
+    App.paintAll();
+  };
+}
+function dstr(iso) { return dLabel(iso, 'long'); }
+
+/* ---- yedekleme ---- */
+function makeBackup() {
+  const s = getSettings();
+  const yt = getYT(), ig = getIG();
+  const payload = {
+    app: 'panelim', v: 1, exportedAt: new Date().toISOString(),
+    settings: Object.assign({ demo: s.demo, includeSecrets: s.includeSecrets, goalNotify: s.goalNotify, lastUpdate: s.lastUpdate, accountNames: s.accountNames }, s.includeSecrets ? { ytKey: s.ytKey || '' } : {}),
+    yt: yt.map(c => ({ id: c.id, name: c.name, handle: c.handle })),
+    ig: { version: ig.version, accounts: ig.accounts.map(a => ({ name: a.name, igId: a.igId })) },
+    goals: getGoals(),
+    manual: getManual(),
+    hist: { yt: getHist(K.histYT), ig: getHist(K.histIG) }
+  };
+  if (s.includeSecrets) {
+    payload.ig.accounts = ig.accounts.map(a => Object.assign({}, a));
+    payload.secretsIncluded = true;
+  }
+  return payload;
+}
+function doBackup() {
+  const payload = makeBackup();
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'panelim-yedek-' + dkey() + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast(payload.secretsIncluded ? 'Yedek indirildi (anahtarlar dahil). Dosyayı paylaşma.' : 'Yedek indirildi (anahtarlar hariç).');
+}
+function restoreFrom(obj) {
+  if (!obj || obj.app !== 'panelim') throw new Error('Bu dosya bu uygulamanın yedeği değil.');
+  if (obj.hist) {
+    if (obj.hist.yt) LS.set(K.histYT, obj.hist.yt);
+    if (obj.hist.ig) LS.set(K.histIG, obj.hist.ig);
+  }
+  if (obj.goals) setGoals(obj.goals);
+  if (obj.manual) setManual(obj.manual);
+  if (obj.settings) {
+    const st = getSettings();
+    ['demo', 'goalNotify'].forEach(k => { if (obj.settings[k] != null) st[k] = obj.settings[k]; });
+    if (obj.settings.accountNames) st.accountNames = obj.settings.accountNames;
+    if (obj.settings.lastUpdate) st.lastUpdate = obj.settings.lastUpdate;
+    ('includeSecrets' in obj.settings) && (st.includeSecrets = !!obj.settings.includeSecrets);
+    if (obj.secretsIncluded && obj.settings.ytKey != null) st.ytKey = obj.settings.ytKey;
+    setSettings(st);
+  }
+  if (Array.isArray(obj.yt)) {
+    const cur = getYT();
+    obj.yt.forEach((c, i) => { if (cur[i]) { if (c.id) cur[i].id = c.id; if (c.name) cur[i].name = c.name; if (c.handle != null) cur[i].handle = c.handle; } });
+    setYT(cur);
+  }
+  if (obj.ig && obj.ig.accounts) {
+    const cur = getIG();
+    if (obj.ig.version) cur.version = obj.ig.version;
+    obj.ig.accounts.forEach((a, i) => {
+      if (!cur.accounts[i]) return;
+      if (a.name) cur.accounts[i].name = a.name;
+      if (a.igId) cur.accounts[i].igId = a.igId;
+      if (obj.secretsIncluded && a.token) Object.assign(cur.accounts[i], a);
+    });
+    setIG(cur);
+  }
+  App.paintAll();
+}
+</script>
+<script>
+/* ============================================================
+   OLAYLAR + AÇILIŞ
+   ============================================================ */
+
+/* detay ekranı */
+$('#btnBackDetail').addEventListener('click', () => UI.go('overview'));
+$('#btnAllPosts').addEventListener('click', () => { App.showAllPosts = !App.showAllPosts; App.paintDetail(); });
+$('#detailAccounts').addEventListener('click', e => {
+  const b = e.target.closest('[data-k]'); if (!b) return;
+  App.detailKey = b.dataset.k; App.paintDetail();
+});
+$('#dRangeSeg').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  App.areaRange = b.dataset.r; App.paintDetail();
+});
+$('#cmpRangeSeg').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  App.cmpRange = b.dataset.r; App.paintCompare();
+});
+$('#chanList').addEventListener('click', e => {
+  const r = e.target.closest('.chan'); if (!r) return;
+  App.detailKey = r.dataset.k; UI.go('detail');
+});
+$('#recentList').addEventListener('click', e => {
+  const r = e.target.closest('.post'); if (!r) return;
+});
+$('#cmpTable').addEventListener('click', e => {
+  const r = e.target.closest('.krow'); if (!r) return;
+  App.detailKey = r.dataset.k; UI.go('detail');
+});
+
+/* hedefler */
+$('#goalChips').addEventListener('click', e => {
+  const b = e.target.closest('[data-k]'); if (!b) return;
+  App.goalKey = b.dataset.k; App.paintGoals();
+});
+$('#goalCards').addEventListener('click', e => {
+  const c = e.target.closest('[data-k]'); if (!c) return;
+  App.goalKey = c.dataset.k; App.paintGoals();
+});
+$('#goalSave').addEventListener('click', () => {
+  const v = +$('#goalInput').value;
+  const g = getGoals();
+  if (!v || v <= 0) { delete g[App.goalKey]; setGoals(g); toast('Hedef kaldırıldı.'); }
+  else { g[App.goalKey] = v; setGoals(g); toast('Hedef kaydedildi: ' + fmtFull(v)); }
+  App.paintGoals();
+});
+
+/* ayarlar: göster/gizle */
+function bindEye(btnSel, inputSel) {
+  const b = $(btnSel), i = $(inputSel);
+  if (!b || !i) return;
+  b.addEventListener('click', () => {
+    i.type = i.type === 'password' ? 'text' : 'password';
+    b.style.color = i.type === 'text' ? '#E50000' : '#9A9CB0';
+  });
+}
+bindEye('#ytKeyEye', '#ytKey');
+
+/* ayarlar: kaydet */
+$('#ytSave').addEventListener('click', () => validateYouTube());
+$('#igSave').addEventListener('click', () => validateInstagram());
+/* alan değişince sessizce kaydet (sekme değişince kaybolmasın) */
+['input', 'change'].forEach(ev => {
+  const host = $('#setAccounts');
+  host.addEventListener(ev, () => { collectAccountEdits(); });
+});
+$('#ytKey').addEventListener('change', () => saveYouTube(true, true));
+$('#igVer').addEventListener('change', () => { const ig = getIG(); ig.version = $('#igVer').value.trim(); setIG(ig); });
+
+/* ayarlar: anahtarlar */
+$('#swDemo').addEventListener('click', function () {
+  const on = !getSettings().demo;
+  setSettings({ demo: on });
+  this.classList.toggle('on', on);
+  if (on) DEMO_CACHE = makeDemo();
+  App.paintAll();
+  toast(on ? 'Örnek veri açık. Gerçek verin korunuyor.' : 'Örnek veri kapalı.');
+});
+$('#swGoalNotify').addEventListener('click', function () {
+  const on = !getSettings().goalNotify;
+  setSettings({ goalNotify: on });
+  this.classList.toggle('on', on);
+  toast(on ? 'Hedef hatırlatması açık.' : 'Hedef hatırlatması kapalı.');
+});
+$('#swIncludeSecrets').addEventListener('click', function () {
+  const on = !getSettings().includeSecrets;
+  if (on) {
+    Sheet.open('<h3>Anahtarlar dahil yedek</h3><p class="sd">Bu seçenek açıkken yedek dosyası API anahtarını ve Instagram token\'larını içerir. Dosyayı birine gönderirsen hesaplarına erişebilirler.</p><div class="frow"><button class="btn" data-close="1" id="secNo">Vazgeç</button><button class="btn solid" data-close="1" id="secYes">Anladım, aç</button></div>');
+    const y = $('#secYes');
+    if (y) y.addEventListener('click', () => {
+      setSettings({ includeSecrets: true });
+      this.classList.add('on');
+      $('#secBanner').classList.remove('hide');
+      toast('Anahtarlar yedeğe dahil edilecek.');
+    });
+    return;
+  }
+  setSettings({ includeSecrets: false });
+  this.classList.remove('on');
+  $('#secBanner').classList.add('hide');
+  toast('Anahtarlar yedeğe dahil edilmeyecek.');
+});
+
+/* yedekle / geri yükle */
+$('#btnRestore').addEventListener('click', () => {
+  Sheet.open('<h3>Geri yükle</h3><p class="sd">Daha önce indirdiğin yedek dosyasını seç. Mevcut geçmiş verilerin, yedektekilerle değiştirilecek.</p><div class="frow"><button class="btn" id="pickFile">Dosya seç</button><button class="btn ghost" data-close="1">Vazgeç</button></div><div class="note">Yedek dosyası JSON uzantılıdır. iCloud veya Dosyalar uygulamasından seçebilirsin.</div>');
+  const b = $('#pickFile'); if (b) b.addEventListener('click', () => { Sheet.close(); $('#restoreFile').click(); });
+});
+$('#restoreFile').addEventListener('change', function () {
+  const f = this.files && this.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const obj = JSON.parse(rd.result);
+      restoreFrom(obj);
+      toast('Yedek geri yüklendi.');
+      App.paintAll();
+    } catch (e) {
+      Sheet.open('<h3>Dosya okunamadı</h3><p class="sd">Seçilen dosya geçerli bir yedek değil.</p><div class="banner"><svg><use href="#i-warn"/></svg><div>' + esc(e.message || e) + '</div></div><button class="btn block" data-close="1">Kapat</button>');
+    }
+    this.value = '';
+  };
+  rd.readAsText(f);
+});
+
+/* elle veri girişi */
+$('#btnManual').addEventListener('click', () => openManual(App.detailKey && App.detailKey.startsWith('ig') ? App.detailKey : 'ig0'));
+
+/* rehber ve güvenlik notları */
+$('#btnGuide').addEventListener('click', () => {
+  Sheet.open('<h3>Anahtarlar nereden alınır?</h3><p class="sd">Kısa özet. Adım adım anlatımı sohbet içinde ayrı ayrı vereceğim; burada uygulamanın ihtiyacı olan alanları hatırlatıyorum.</p>' +
+    '<div class="mrow"><span class="mx">1</span><span><b>YouTube:</b> Google Cloud konsolunda proje aç, YouTube Data API v3\'ü etkinleştir, bir API anahtarı oluştur. Anahtarı bu sitenin adresine kısıtla. Kanallar için @kullanıcı adı veya UC ile başlayan kanal ID yeterli; ID\'yi uygulama bulmayı dener.</span></div>' +
+    '<div class="mrow"><span class="mx">2</span><span><b>Instagram:</b> Instagram hesabı Professional (Business/Creator) olmalı. Meta geliştirici uygulamasında "Instagram API with Instagram Login" kurulumu ile hesap başına kullanıcı ID ve erişim anahtarı alınır.</span></div>' +
+    '<div class="mrow"><span class="mx">3</span><span><b>Elle Veri Girişi:</b> Hiçbir anahtar gerekmez. Ayarlar > Elle Veri Girişi\'nden her gün takipçi ve gönderi sayısını yazabilirsin.</span></div>' +
+    '<div class="note">Anahtarları bu sohbete yazma; yalnızca Ayarlar ekranındaki alanlara yapıştır. Anahtarı yanlışlıkla birine gönderdiysen Google Cloud / Meta panelinden hemen iptal edip yenisini oluştur.</div>' +
+    '<button class="btn block" data-close="1">Anladım</button>');
+});
+$('#btnSafety').addEventListener('click', () => {
+  Sheet.open('<h3>Güvenlik ve gizlilik</h3>' +
+    '<div class="mrow"><span class="mx">' + ico('shield') + '</span><span>Dosyanın içinde API anahtarı veya token <b>yoktur</b>. Dosya herkese açık bir yerde durabilir.</span></div>' +
+    '<div class="mrow"><span class="mx">' + ico('lock') + '</span><span>Anahtarlar yalnızca bu telefonun tarayıcı deposunda (localStorage) tutulur; sunucuya gönderilmez.</span></div>' +
+    '<div class="mrow"><span class="mx">' + ico('dl') + '</span><span>Yedek dosyası varsayılan olarak anahtarları <b>içermez</b>. İstersen Ayarlar\'dan dahil edebilirsin; o dosyayı paylaşma.</span></div>' +
+    '<div class="mrow"><span class="mx">' + ico('warn') + '</span><span>Telefonu birine verirken veya tarayıcı verilerini temizlerken anahtarlar silinir. Yedek almayı unutma.</span></div>' +
+    '<div class="mrow"><span class="mx">' + ico('info') + '</span><span>Uygulama çevrimdışıyken son kaydedilen verileri gösterir. Service worker kullanılmaz.</span></div>' +
+    '<button class="btn block" data-close="1">Kapat</button>');
+});
+
+/* yedek: indirme + iOS Safari ipucu */
+$('#btnBackup').addEventListener('click', () => {
+  doBackup();
+  const ua = navigator.userAgent;
+  const iosSafari = /iPhone|iPad|iPod/.test(ua) && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua);
+  if (iosSafari) setTimeout(() => toast('Dosya inmezse: Paylaş menüsünden "Dosyalar\'a Kaydet" seçeneğini kullan.'), 1600);
+});
+
+/* açılış */
+function boot() {
+  injectIcons();
+  fixUses(document);
+  const s = getSettings();
+  if (s.demo) DEMO_CACHE = makeDemo();
+  maybeWelcome();
+  App.paintAll();
+  const anyKeys = !!getYtKey() || getIG().accounts.some(a => a.token && a.igId);
+  if (anyKeys && navigator.onLine) setTimeout(() => App.refresh(true), 400);
+  /* gün dönünce tarih rozetini tazele */
+  setInterval(() => {
+    const n = new Date(); const el = $('#todayShort');
+    if (el) el.textContent = n.getDate() + ' ' + MONTHS[n.getMonth()];
+    const lu = $('#lastUpd'); if (lu) { const t = getSettings().lastUpdate; lu.textContent = t ? timeAgo(t) : 'Henüz yenilenmedi'; }
+  }, 60000);
+}
+document.addEventListener('DOMContentLoaded', boot);
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a633cb632acd559d',t:'MTc5NjE0NTk2MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a633cb632acd559d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

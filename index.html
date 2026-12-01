@@ -514,38 +514,42 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:14px 0}
     <section class="screen" id="scr-settings">
       <div class="screen-head"><h1>Ayarlar</h1><p>Hesaplar, anahtarlar ve yedek</p></div>
 
-      <!-- YouTube API anahtarı -->
-      <div class="card">
-        <div class="ctitle"><h3>YouTube API anahtarı</h3><span class="aside" id="ytKeyState">—</span></div>
+      <!-- 1. YouTube kanalı + kendi API anahtarı -->
+      <div class="card" id="ytCard0">
+        <div class="ctitle"><h3>1. YouTube kanalı</h3><span class="aside" id="ytState0">—</span></div>
         <div class="field">
           <label>API anahtarı</label>
           <div class="secret">
-            <input type="password" id="ytKey" placeholder="AIza... ile başlayan anahtar" autocomplete="off" spellcheck="false">
-            <button class="eye" id="ytKeyEye" aria-label="Göster"><svg><use href="#i-eye"/></svg></button>
+            <input type="password" id="ytKey0" placeholder="AIza... (1. kanalın anahtarı)" autocomplete="off" spellcheck="false">
+            <button class="eye" data-eye="ytKey0" aria-label="Göster"><svg><use href="#i-eye"/></svg></button>
           </div>
-          <div class="hint">Anahtar yalnızca bu telefonda saklanır. Dosyada anahtar yoktur.</div>
+          <div class="hint">İki kanal için ortak anahtar da kullanabilirsin; boş bırakırsan diğeri kullanılır. Anahtar yalnızca bu telefonda saklanır.</div>
         </div>
-        <div class="mini" id="ytQuota">—</div>
-      </div>
-
-      <!-- 1. YouTube kanalı -->
-      <div class="card mt">
-        <div class="ctitle"><h3>1. YouTube kanalı</h3><span class="aside" id="ytState0">—</span></div>
         <div class="field" style="margin-bottom:0">
           <label>@kullanıcı adı veya UC... kanal ID</label>
           <input type="text" id="ytHandle0" placeholder="@cluepaper veya UC..." spellcheck="false" autocomplete="off">
           <div class="hint" id="ytHint0">Henüz doğrulanmadı.</div>
         </div>
+        <div class="mini" id="ytQuota0" style="margin-top:10px">—</div>
       </div>
 
-      <!-- 2. YouTube kanalı -->
-      <div class="card mt">
+      <!-- 2. YouTube kanalı + kendi API anahtarı -->
+      <div class="card mt" id="ytCard1">
         <div class="ctitle"><h3>2. YouTube kanalı</h3><span class="aside" id="ytState1">—</span></div>
+        <div class="field">
+          <label>API anahtarı</label>
+          <div class="secret">
+            <input type="password" id="ytKey1" placeholder="AIza... (2. kanalın anahtarı)" autocomplete="off" spellcheck="false">
+            <button class="eye" data-eye="ytKey1" aria-label="Göster"><svg><use href="#i-eye"/></svg></button>
+          </div>
+          <div class="hint">Boş bırakırsan 1. kanalın anahtarı kullanılır.</div>
+        </div>
         <div class="field" style="margin-bottom:0">
           <label>@kullanıcı adı veya UC... kanal ID</label>
           <input type="text" id="ytHandle1" placeholder="@ikincikanal veya UC..." spellcheck="false" autocomplete="off">
           <div class="hint" id="ytHint1">Henüz doğrulanmadı.</div>
         </div>
+        <div class="mini" id="ytQuota1" style="margin-top:10px">—</div>
       </div>
 
       <!-- 1. Instagram -->
@@ -791,10 +795,18 @@ const K = {
 const DEF_YT = () => [{ id: '', name: 'Kanal 1', handle: '', resolvedFrom: '' }, { id: '', name: 'Kanal 2', handle: '', resolvedFrom: '' }];
 const DEF_IG = () => ({ version: 'v23.0', accounts: [{ name: 'Instagram 1', igId: '', token: '' }, { name: 'Instagram 2', igId: '', token: '' }] });
 function getSettings() {
-  return Object.assign({ demo: false, includeSecrets: false, goalNotify: true, lastUpdate: 0, accountNames: {}, ytKey: '', histKeep: true }, LS.get(K.settings) || {});
+  return Object.assign({ demo: false, includeSecrets: false, goalNotify: true, lastUpdate: 0, accountNames: {}, ytKey: '', ytKey0: '', ytKey1: '', histKeep: true }, LS.get(K.settings) || {});
 }
 function setSettings(patch) { const s = Object.assign(getSettings(), patch); LS.set(K.settings, s); return s; }
 function getYtKey() { return (getSettings().ytKey || '').trim(); }
+/* Kanal başına anahtar: 1. kanal anahtarı yoksa eski tek anahtara (ytKey) düşer. */
+function getYtKeyOf(i) {
+  const s = getSettings();
+  const k = ((i === 1 ? s.ytKey1 : s.ytKey0) || '').trim();
+  if (k) return k;
+  if (i === 1) return ((s.ytKey0 || '').trim() || getYtKey());
+  return getYtKey();
+}
 function getYT() {
   const v = LS.get(K.yt);
   if (v && v.length === 2) return v.map(c => Object.assign({ id: '', name: 'Kanal', handle: '', resolvedFrom: '' }, c));
@@ -1339,8 +1351,8 @@ function collectSettings() {
   const names = Object.assign({}, getSettings().accountNames || {});
   const yt = getYT(), ig = getIG();
   const val = id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
-  const keyEl = document.getElementById('ytKey');
-  if (keyEl) setSettings({ ytKey: keyEl.value.trim() });
+  const keyEl0 = document.getElementById('ytKey0'), keyEl1 = document.getElementById('ytKey1');
+  if (keyEl0 || keyEl1) setSettings({ ytKey0: (keyEl0 ? keyEl0.value : getSettings().ytKey0 || '').trim(), ytKey1: (keyEl1 ? keyEl1.value : getSettings().ytKey1 || '').trim() });
   for (let i = 0; i < 2; i++) {
     yt[i].handle = val('ytHandle' + i);
     const nm = val('igName' + i);
@@ -1353,7 +1365,7 @@ function collectSettings() {
   if (hk) setSettings({ histKeep: !!hk.checked });
   setSettings({ accountNames: names });
   setYT(yt); setIG(ig);
-  return { yt: yt, ig: ig, key: getYtKey() };
+  return { yt: yt, ig: ig, key: getYtKeyOf(0) };
 }
 
 /* Instagram elle değerleri kaydet */
@@ -1379,18 +1391,21 @@ async function saveAndFetch() {
   clearErrors();
   renderFetchStatus([{ tag: 'Başlatıldı', ok: true, msg: 'Kaydedildi; veriler isteniyor, lütfen bekle.' }], true);
 
-  /* ---- YouTube ---- */
-  if (!cfg.key) {
-    push({ tag: 'YouTube', ok: false, msg: 'API anahtarı boş.', detail: 'Yukarıdaki "YouTube API anahtarı" alanını doldur.' });
-  } else {
+  /* ---- YouTube (her kanal kendi anahtarıyla) ---- */
+  {
     for (let i = 0; i < 2; i++) {
+      const chKey = getYtKeyOf(i);
       const raw = cfg.yt[i].handle;
+      if (!chKey) {
+        push({ tag: (i + 1) + '. YouTube kanalı', ok: false, msg: 'API anahtarı boş.', detail: 'Bu kanalın kartındaki "API anahtarı" alanını doldur (ya da 1. kanalın anahtarını gir; 2. kanal onu kullanır).' });
+        continue;
+      }
       if (!raw) { push({ tag: (i + 1) + '. YouTube kanalı', ok: false, msg: 'Kanal bilgisi boş.', detail: '@kullanıcı adı ya da UC... kanal ID yaz.' }); continue; }
       try {
         const parsed = parseYtInput(raw);
         if (!parsed) throw new ApiErr('Girdi anlaşılmadı. @kullanıcı adı ya da UC... ID yaz.', 'parse');
         const prev = (getCache().yt || []).find(x => x.key === 'yt' + i);
-        const res = await ytFetchChannel(parsed, cfg.key);
+        const res = await ytFetchChannel(parsed, chKey);
         cfg.yt[i].id = res.id;
         cfg.yt[i].handle = parsed.mode === 'id' ? '' : (parsed.handle || raw);
         cfg.yt[i].resolvedFrom = raw;
@@ -1809,8 +1824,8 @@ function paintSettings() {
   try {
     const setV = (id, v) => { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = v == null ? '' : v; };
     const yt = getYT(), ig = getIG();
-    setV('ytKey', getYtKey());
-    const ks = document.getElementById('ytKeyState'); if (ks) ks.textContent = getYtKey() ? 'Anahtar kayıtlı' : 'Anahtar yok';
+    setV('ytKey0', getSettings().ytKey0 || '');
+    setV('ytKey1', getSettings().ytKey1 || '');
     for (let i = 0; i < 2; i++) {
       setV('ytHandle' + i, yt[i].handle || yt[i].id || '');
       const st = document.getElementById('ytState' + i);
@@ -1829,8 +1844,10 @@ function paintSettings() {
     setV('igVer', ig.version || 'v23.0');
     const hk = document.getElementById('histKeep'); if (hk) hk.checked = !!getSettings().histKeep;
     const q = getQuota();
-    const qe = document.getElementById('ytQuota');
-    if (qe) qe.textContent = q ? ('Bugün tahmini kota: ' + q.used + ' / 10.000 birim') : 'Henüz kullanım yok (kanal = 3 birim, video listesi = 2 birim).';
+    const qtxt = q ? ('Bugün tahmini kota: ' + q.used + ' / 10.000 birim (anahtar başına ayrı sayılır)') : 'Henüz kullanım yok (kanal = 3 birim, video listesi = 2 birim).';
+    const q0 = document.getElementById('ytQuota0'), q1 = document.getElementById('ytQuota1');
+    if (q0) q0.textContent = qtxt;
+    if (q1) q1.textContent = 'Anahtar durumu: ' + (getYtKeyOf(1) ? 'kullanıma hazır' : 'anahtar yok');
     paintFetchStatus();
   } catch (e) { pushError('Ayarlar ekranı: ' + (e.message || e)); }
   try { paintGlobal(); } catch (e) {}
@@ -1845,7 +1862,7 @@ function paintGlobal() {
   const put = (id, on) => { const el = document.getElementById(id); if (el) el.classList.toggle('on', !!on); };
   put('swDemo', s.demo); put('swGoalNotify', s.goalNotify); put('swIncludeSecrets', s.includeSecrets);
   const sb = document.getElementById('secBanner'); if (sb) sb.classList.toggle('hide', !s.includeSecrets);
-  if (!getYtKey() && !getIG().accounts.some(a => a.token)) {
+  if (!getYtKeyOf(0) && !getIG().accounts.some(a => a.token)) {
     const msg = demoOn() ? "Anahtar eklenmedi; örnek veri gösteriliyor. Gerçek veri için Ayarlar." : "Anahtar eklenmedi. Kayıtlı veriler gösteriliyor; Ayarlar ya da Elle Veri Girişi ile ilerle.";
     if (!alertList.some(a => a.nokey)) { alertList = [{ text: msg, retry: 'settings', nokey: true }].concat(alertList); renderStrip(); }
   } else if (alertList.some(a => a.nokey)) { alertList = alertList.filter(a => !a.nokey); renderStrip(); }
@@ -1903,7 +1920,7 @@ const App = {
     const alerts = [];
     try {
       await syncInstagramTokens();
-      const ytCfg = getYT(), igCfg = getIG(), ytKey = getYtKey();
+      const ytCfg = getYT(), igCfg = getIG();
       const prev = getCache();
       const prevYt = {}; (prev.yt || []).forEach(x => { prevYt[x.key] = x; });
       const prevIg = {}; (prev.ig || []).forEach(x => { prevIg[x.key] = x; });
@@ -1917,7 +1934,7 @@ const App = {
           const parsed = parseYtInput(rawVal);
           if (!parsed) throw new ApiErr('Kanal bilgisi anlaşılmadı.', 'parse');
           const useParsed = cfg.resolvedFrom === rawVal ? { mode: 'id', id: cfg.id } : parsed;
-          const res = await ytFetchChannel(useParsed, ytKey);
+          const res = await ytFetchChannel(useParsed, getYtKeyOf(i));
           ytCfg[i].id = res.id;
           ytCfg[i].resolvedFrom = rawVal;
           if (res.name && ytCfg[i].name !== res.name) { ytCfg[i].name = res.name; App.nameDirty = true; }
@@ -2043,21 +2060,21 @@ document.getElementById('goalSave').addEventListener('click', () => {
   App.repaint('goals');
 });
 
-/* ayarlar: anahtar göster/gizle */
-(function () {
-  const b = document.getElementById('ytKeyEye'), i = document.getElementById('ytKey');
+/* ayarlar: anahtar göster/gizle (her alan için) */
+$$('[data-eye]').forEach(b => {
+  const i = document.getElementById(b.dataset.eye);
+  if (!i) return;
   b.addEventListener('click', () => {
     i.type = i.type === 'password' ? 'text' : 'password';
     b.style.color = i.type === 'text' ? '#E50000' : '#9A9CB0';
   });
-})();
+});
 
 /* ayarlar: kaydet ve çek */
 document.getElementById('btnSaveFetch').addEventListener('click', () => saveAndFetch());
 document.getElementById('igSave0').addEventListener('click', () => saveIgManual(0));
 document.getElementById('igSave1').addEventListener('click', () => saveIgManual(1));
-document.getElementById('ytKey').addEventListener('change', () => { setSettings({ ytKey: document.getElementById('ytKey').value.trim() }); paintGlobal(); });
-['ytHandle0', 'ytHandle1', 'igName0', 'igName1', 'igId0', 'igId1', 'igTok0', 'igTok1', 'igVer'].forEach(id => {
+['ytKey0', 'ytKey1', 'ytHandle0', 'ytHandle1', 'igName0', 'igName1', 'igId0', 'igId1', 'igTok0', 'igTok1', 'igVer'].forEach(id => {
   const el = document.getElementById(id);
   if (el) el.addEventListener('change', () => { try { collectSettings(); } catch (e) {} });
 });
@@ -2103,7 +2120,7 @@ document.getElementById('btnBackup').addEventListener('click', () => {
     const s = getSettings(), yt = getYT(), ig = getIG();
     const payload = {
       app: 'panelim', v: 1, exportedAt: new Date().toISOString(),
-      settings: Object.assign({ demo: s.demo, includeSecrets: s.includeSecrets, goalNotify: s.goalNotify, lastUpdate: s.lastUpdate, accountNames: s.accountNames, histKeep: s.histKeep }, s.includeSecrets ? { ytKey: s.ytKey || '' } : {}),
+      settings: Object.assign({ demo: s.demo, includeSecrets: s.includeSecrets, goalNotify: s.goalNotify, lastUpdate: s.lastUpdate, accountNames: s.accountNames, histKeep: s.histKeep }, s.includeSecrets ? { ytKey: s.ytKey || '', ytKey0: s.ytKey0 || '', ytKey1: s.ytKey1 || '' } : {}),
       yt: yt.map(c => ({ id: c.id, name: c.name, handle: c.handle, resolvedFrom: c.resolvedFrom })),
       ig: { version: ig.version, accounts: ig.accounts.map(a => s.includeSecrets ? Object.assign({}, a) : { name: a.name, igId: a.igId }) },
       goals: getGoals(), manual: getManual(),
@@ -2138,7 +2155,11 @@ document.getElementById('restoreFile').addEventListener('change', function () {
         ['demo', 'goalNotify', 'histKeep'].forEach(k => { if (obj.settings[k] != null) st[k] = obj.settings[k]; });
         if (obj.settings.accountNames) st.accountNames = obj.settings.accountNames;
         if (obj.settings.lastUpdate) st.lastUpdate = obj.settings.lastUpdate;
-        if (obj.secretsIncluded && obj.settings.ytKey) st.ytKey = obj.settings.ytKey;
+        if (obj.secretsIncluded) {
+          if (obj.settings.ytKey) st.ytKey = obj.settings.ytKey;
+          if (obj.settings.ytKey0 != null) st.ytKey0 = obj.settings.ytKey0;
+          if (obj.settings.ytKey1 != null) st.ytKey1 = obj.settings.ytKey1;
+        }
         setSettings(st);
       }
       if (obj.hist) { if (obj.hist.yt) LS.set(K.histYT, obj.hist.yt); if (obj.hist.ig) LS.set(K.histIG, obj.hist.ig); }
@@ -2260,7 +2281,7 @@ function boot() {
   if (getSettings().demo) DEMO = makeDemo();
   maybeWelcome();
   try { App.paintAll(); } catch (e) { pushError('Açılışta çizim hatası: ' + (e.message || e)); }
-  const anyKeys = !!getYtKey() || getIG().accounts.some(a => a.token && a.igId);
+  const anyKeys = !!getYtKeyOf(0) || getIG().accounts.some(a => a.token && a.igId);
   if (anyKeys && navigator.onLine) setTimeout(() => App.refresh(true), 500);
   setInterval(() => {
     const n = new Date(); const el = document.getElementById('todayShort');
@@ -2273,6 +2294,6 @@ window.addEventListener('offline', () => setAlerts([{ text: 'İnternet bağlant�
 window.addEventListener('online', () => toast('İnternet geri geldi. Yenilemek için üstteki butonu kullan.'));
 document.addEventListener('DOMContentLoaded', boot);
 </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a635884fcf1388e2',t:'MTc5NjE2NDE4NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a635884fcf1388e2',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6359049addbc0ca',t:'MTc5NjE2NDUxMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6359049addbc0ca',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
 </html>
